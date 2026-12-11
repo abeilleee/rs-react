@@ -1,0 +1,15 @@
+:root {
+  --header-height: 60px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--header-height);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+}
