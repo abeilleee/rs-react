@@ -22,3 +22,12 @@
   - **`AbortController` + `signal`** — actually cancels in-flight requests instead of just ignoring stale responses.
   - **`getErrorMsg` returns `string | null`** — `AbortError` is a real cancellation, not an error, so it maps to `null`.
 - **Concepts explained:** `AbortController`/`AbortSignal` for fetch cleanup; `DOMException` `AbortError` vs `TimeoutError`;
+
+## 2026-12-12 — Unit tests for api layer and getErrorMsg
+
+- **Did:** Added Vitest tests for `searchTargetLocation` / `getLocationWeather` (URL building, `count=1`, `current` fields, `temperature_unit` metric/imperial, `AbortSignal` passthrough, `HttpError` on non-ok) and `getErrorMsg` (AbortError → null, TimeoutError → message, other DOMException → generic, HttpError → status message, TypeError → network message, unknown → generic). External calls mocked via `vi.stubGlobal('fetch', vi.fn())`, cleaned up with `vi.unstubAllGlobals()` / `vi.restoreAllMocks()`.
+- **Options considered:**
+  - Mocking strategy: `vi.stubGlobal('fetch')` vs `vi.mock('@/api/api')` vs MSW. Criteria: no real network, control over response shape, cleanup between tests.
+  - Assertion style: URL parsing (`new URL(calledUrl)`) vs string `toContain`. Criteria: robustness to param order.
+- **Decision & justification:** `vi.stubGlobal('fetch')` + `new URL(...)` — full control over the mocked response and robust URL assertions independent of query-param order; `unstubAllGlobals`/`restoreAllMocks` keep tests isolated. (Feature 8: all external calls mocked, no real network.)
+- **Concepts explained:** `vi.stubGlobal` / `vi.unstubAllGlobals` lifecycle; `Response` constructor for mock responses; `new URL(...)` for asserting query params; `AbortSignal` identity check via `expect.objectContaining`; testing that thrown errors are `HttpError` with `status`.
