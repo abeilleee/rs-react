@@ -1,0 +1,11 @@
+:root {
+  --text-primary: #fbfafa;
+  --text-secondary: #fbfafa82;
+  --text-inverse: #0f0f0f;
+  --duration-base: 0.3s;
+
+  /** Button */
+  --button-bg: #3b7db7;
+  --button-bg-hover: #4795da;
+  --button-bg-active: #2b6597;
+}
