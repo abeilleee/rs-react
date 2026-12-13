@@ -2,8 +2,7 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 import { getLocationWeather, searchTargetLocation } from '@/api/api';
 import { mapWeatherResponse } from '@/utils/mapWeatherResponse';
 import { getErrorMsg } from '@/utils/getErrorMsg';
-import type { WeatherCardData } from '@/components/WeatherCard/WeatherCard';
-import type { LocationResponse, WeatherResponse } from '@/types';
+import type { LocationResponse, Weather, WeatherResponse } from '@/types';
 import { useLocationWeather } from './useLocationWeather';
 
 vi.mock('@/api/api', () => ({
@@ -24,7 +23,7 @@ const mockedGetWeather = vi.mocked(getLocationWeather);
 const mockedMap = vi.mocked(mapWeatherResponse);
 const mockedGetErrorMsg = vi.mocked(getErrorMsg);
 
-const mappedData: WeatherCardData = {
+const mappedData: Weather = {
   temp: 21.5,
   description: 'Mostly clear',
   temp_units: '°C',

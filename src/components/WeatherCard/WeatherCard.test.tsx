@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
-import { WeatherCard, type WeatherCardData } from './WeatherCard';
+import { WeatherCard } from './WeatherCard';
+import type { Weather } from '@/types';
 
-const createData = (overrides: Partial<WeatherCardData> = {}): WeatherCardData => ({
+const createData = (overrides: Partial<Weather> = {}): Weather => ({
   temp: 21.5,
   description: 'Mostly clear',
   temp_units: '°C',

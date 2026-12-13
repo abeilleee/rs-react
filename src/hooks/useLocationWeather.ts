@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { getLocationWeather, searchTargetLocation } from '@/api/api';
-import type { WeatherCardData } from '@/components/WeatherCard/WeatherCard';
 import { mapWeatherResponse } from '@/utils/mapWeatherResponse';
 import { getErrorMsg } from '@/utils/getErrorMsg';
-import type { Units } from '@/types';
+import type { Units, Weather } from '@/types';
 
 export interface SearchParams {
   location: string;
@@ -15,7 +14,7 @@ type WeatherState =
   | { status: 'loading' }
   | { status: 'empty'; location: string }
   | { status: 'error'; message: string }
-  | { status: 'success'; data: WeatherCardData; location: string };
+  | { status: 'success'; data: Weather; location: string };
 
 export const useLocationWeather = () => {
   const [params, setParams] = useState<SearchParams>({ location: '', units: 'metric' });

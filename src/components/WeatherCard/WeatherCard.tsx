@@ -1,25 +1,12 @@
 import { Button } from '@/components/Button';
+import type { Weather } from '@/types';
 import s from './WeatherCard.module.css';
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
-export interface WeatherCardData {
-  temp: number;
-  description: string;
-  temp_units: string;
-  apparent_temperature: number;
-  uv_index: number;
-  relative_humidity_2m: number | null;
-  cloud_cover: number | null;
-  latitude: number;
-  longitude: number;
-  code: number;
-  fetchedAt: number;
-}
-
 interface WeatherCardProps {
   city: string;
-  data: WeatherCardData;
+  data: Weather;
 }
 
 export const WeatherCard = ({ city, data }: WeatherCardProps) => {

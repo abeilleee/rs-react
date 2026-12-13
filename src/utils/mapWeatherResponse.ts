@@ -1,8 +1,7 @@
-import type { WeatherCardData } from '@/components/WeatherCard/WeatherCard';
-import type { WeatherResponse } from '@/types';
+import type { Weather, WeatherResponse } from '@/types';
 import { getWeatherDescription } from '@/utils/getWeatherDescription';
 
-export const mapWeatherResponse = (response: WeatherResponse): WeatherCardData => {
+export const mapWeatherResponse = (response: WeatherResponse): Weather => {
   const code = response.current.weather_code;
   const description = getWeatherDescription(code);
 

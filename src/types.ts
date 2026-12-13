@@ -1,8 +1,16 @@
 export type Units = 'metric' | 'imperial';
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
-interface Weather {
-  tempC: number;
+export interface Weather {
+  temp: number;
+  description: string;
+  temp_units: string;
+  apparent_temperature: number;
+  uv_index: number;
+  relative_humidity_2m: number | null;
+  cloud_cover: number | null;
+  latitude: number;
+  longitude: number;
   code: number;
   fetchedAt: number;
 }
