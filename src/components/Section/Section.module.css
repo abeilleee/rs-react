@@ -1,0 +1,31 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 320px;
+  padding: 12px;
+  border-radius: 10px;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(255 255 255 / 6%) 0%,
+    rgb(255 255 255 / 8%) 70%,
+    rgb(255 255 255 / 11%) 100%
+  );
+  box-shadow: 0 4px 8px #0a051e2e;
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}

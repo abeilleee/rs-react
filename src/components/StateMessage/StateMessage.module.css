@@ -1,0 +1,36 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 32px 16px;
+  border: 1px dashed #d0d5dd55;
+  border-radius: 12px;
+  background: #f9fafb1c;
+  color: var(--text-secondary);
+  height: 100%;
+}
+
+.message {
+  max-width: 40ch;
+  line-height: 1.5;
+}
+
+.error {
+  flex: 1;
+  min-height: 120px;
+  padding: 20px;
+  border-radius: 10px;
+  border-color: #ff9b9b4d;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(255 155 155 / 6%) 0%,
+    rgb(255 155 155 / 10%) 100%
+  );
+}
+
+.error .message {
+  color: var(--text-error);
+}
