@@ -35,7 +35,7 @@ export interface LocationResponse {
   reason?: string;
 }
 
-interface CurrentWeather {
+export interface CurrentWeather {
   interval: number;
   temperature_2m: number;
   time: string;
