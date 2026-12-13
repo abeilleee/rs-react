@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from 'react';
 import { Button } from '@/components/Button';
 import { UnitsSelector } from '@/components/UnitsSelector';
-import type { SearchParams } from '@/hooks/useCityWeather';
+import type { SearchParams } from '@/hooks/useLocationWeather';
 import type { Units } from '@/types';
 import s from './SearchBar.module.css';
 

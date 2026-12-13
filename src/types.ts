@@ -1,5 +1,5 @@
 export type Units = 'metric' | 'imperial';
-type Status = 'idle' | 'loading' | 'success' | 'error';
+export type Status = 'idle' | 'loading' | 'success' | 'error';
 
 interface Weather {
   tempC: number;
