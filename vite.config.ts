@@ -32,7 +32,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './vitest.setup.ts',
-    css: true,
+    css: false,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
