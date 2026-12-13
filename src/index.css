@@ -13,6 +13,7 @@ html {
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   tab-size: 4;
+  color: var(--text-primary);
 }
 
 body {
@@ -20,6 +21,8 @@ body {
   font-family: Inter, sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  background: #463d83;
+  background: radial-gradient(at right bottom, #463d83 0%, #142951 51%, #16171b 100%);
 }
 
 input,
@@ -65,5 +68,41 @@ h6 {
 }
 
 .layout > main {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
   flex: 1;
+  gap: 40px;
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  /* flex: 1; */
+  min-height: 30vh;
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  flex: 1;
+  border-radius: 10px;
+  padding: 12px;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(255 255 255 / 6%) 0%,
+    rgb(255 255 255 / 8%) 70%,
+    rgb(255 255 255 / 11%) 100%
+  );
+  box-shadow: 0 4px 8px rgb(10 5 30 / 18%);
 }
