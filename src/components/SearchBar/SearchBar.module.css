@@ -1,0 +1,39 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  width: 70%;
+}
+
+@media (max-width: 768px) {
+  .form {
+    width: 100%;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  /* justify-content: center; */
+  gap: 8px;
+  width: 100%;
+}
+
+.input {
+  height: 35px;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  width: 100%;
+  background-color: #ffffff55;
+  transition:
+    border-color var(--duration-base) ease,
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+
+  &:focus {
+    border-color: rgba(255, 255, 255, 0.713);
+  }
+}
