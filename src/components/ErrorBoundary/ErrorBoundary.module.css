@@ -1,0 +1,6 @@
+.message {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 40ch;
+}

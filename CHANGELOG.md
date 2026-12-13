@@ -42,3 +42,17 @@
 - **Decision & justification:** Extracted the logic into `useLocationWeather` to **take load off `App`**, keeping `App` a composition of components. Kept both cleanup mechanisms — `abort` cancels the network request, `requestId` discards a late stale response.
 - **Concepts explained:** what `AbortController` cancels vs what a request id guards against; modelling status as one discriminated union (`idle | loading | success | error | empty`) instead of separate flags.
 - **TODO:** Add tests.
+
+## 2026-12-13 — Error Boundary (root) + header test trigger
+
+- **Did:** `ErrorBoundary` (class component) wrapping `<App/>` in `main.tsx`, with a `Try again` button that resets `hasError` and re-mounts children. Fallback shows a generic "Something went wrong" via `StateMessage` and message; error details (`componentStack`) are logged to the console in `componentDidCatch`. `ErrorTriggerButton` renders in `Header` and throws during render when clicked.
+- **Options considered:** Where the boundary sits (root vs per-section vs mixed) — criteria: blast radius, what stays usable after a failure, simplicity. Recovery (reset state / reload page / remount via `key`) — criteria: does a re-render actually recover, UX, simplicity. Logging vs surfacing (console-only / show `error.message` in UI / generic message + console details) — criteria: dev diagnostics, not leaking internals, clear UX. Reading: `docs/README.md` → Error Boundary → React docs.
+- **Decision & justification:** Root boundary wrapping the whole app to catch errors everywhere. `Try again` resets boundary state so children re-mount (the throwing trigger's state resets too, so recovery works). Log details to the console for the developer.
+- **Concepts explained:** Error boundaries catch errors thrown during render/lifecycle, not in event handlers — so the trigger must throw during render, not inside `onClick`. Root-only boundary blanks the whole screen on failure (accepted trade-off). Boundary logging is expected here even though fetch errors keep the console clean.
+
+## 2026-12-13 — Tests for Error Boundary
+
+- **Did:** Added `ErrorBoundary.test.tsx`: clicking the trigger shows the fallback and hides the child; `Try again` restores the child; the error is asserted as logged via a `console.error` spy.
+- **Options considered:** (A) user-visible behavior only; (B) user-visible + assert the error is logged; (C) assert internal `state.hasError`. Criteria: behavior vs implementation detail; whether the task requires logging; robustness to refactor. Reading: `docs/README.md` → Testing → Vitest / RTL.
+- **Decision & justification:** Strategy B — test user-visible behavior and also that the error is logged, because Feature 7 explicitly requires "the error is logged"; otherwise `componentDidCatch` stays uncovered and a logging regression would go unnoticed.
+- **Concepts explained:** asserting behavior through roles (`alert`, buttons) with `userEvent`; spying on `console.error` and silencing React's own error output; why the test must click the trigger (the throw happens on re-render, not on first mount); `Try again` re-mounts a fresh trigger whose `useState` is back to `false`.
