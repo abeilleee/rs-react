@@ -43,6 +43,7 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
+      include: ['src/**/*.{js,jsx,ts,tsx}'],
       exclude: [
         'src/main.tsx',
         'src/vite-env.d.ts',
