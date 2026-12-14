@@ -14,10 +14,13 @@ type WeatherState =
   | { status: 'loading' }
   | { status: 'empty'; location: string }
   | { status: 'error'; message: string }
-  | { status: 'success'; data: Weather; location: string };
+  | { status: 'success'; data: Weather; location: string; latitude: number; longitude: number };
 
 export const useLocationWeather = () => {
-  const [params, setParams] = useState<SearchParams>({ location: '', units: 'metric' });
+  const [params, setParams] = useState<SearchParams>({
+    location: '',
+    units: 'metric',
+  });
   const [state, setState] = useState<WeatherState>({ status: 'idle' });
 
   // current request id (protection from outdated requests)
@@ -60,7 +63,7 @@ export const useLocationWeather = () => {
 
         const mapped = mapWeatherResponse(response);
 
-        setState({ status: 'success', data: mapped, location });
+        setState({ status: 'success', data: mapped, location, latitude, longitude });
       } catch (e: unknown) {
         const searchError = getErrorMsg(e);
 
@@ -80,5 +83,5 @@ export const useLocationWeather = () => {
     return () => controller.abort();
   }, [params]);
 
-  return { state, setParams };
+  return { state, setParams, params };
 };

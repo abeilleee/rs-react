@@ -57,8 +57,6 @@ describe('mapWeatherResponse', () => {
         temp_units: '°C',
         apparent_temperature: 20.1,
         uv_index: 4.2,
-        latitude: 55.7558,
-        longitude: 37.6173,
         relative_humidity_2m: 65,
         cloud_cover: 40,
         code: 1,
@@ -196,17 +194,6 @@ describe('mapWeatherResponse', () => {
       const result = mapWeatherResponse(createMockResponse({}, { uv_index: 0 }));
 
       expect(result.uv_index).toBe(0);
-    });
-
-    it('handles negative coordinates (southern and western hemispheres)', () => {
-      mockedGetWeatherDescription.mockReturnValue('Clear');
-
-      const result = mapWeatherResponse(
-        createMockResponse({ latitude: -33.8688, longitude: -70.6693 }),
-      );
-
-      expect(result.latitude).toBe(-33.8688);
-      expect(result.longitude).toBe(-70.6693);
     });
 
     it('handles weather_code = 0', () => {

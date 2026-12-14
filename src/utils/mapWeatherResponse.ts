@@ -11,8 +11,6 @@ export const mapWeatherResponse = (response: WeatherResponse): Weather => {
     temp_units: response.current_units.temperature_2m,
     apparent_temperature: response.current.apparent_temperature,
     uv_index: response.current.uv_index,
-    latitude: response.latitude,
-    longitude: response.longitude,
     relative_humidity_2m: response.current.relative_humidity_2m ?? null,
     cloud_cover: response.current.cloud_cover ?? null,
     code,

@@ -31,15 +31,22 @@ const mappedData: Weather = {
   uv_index: 4.2,
   relative_humidity_2m: 65,
   cloud_cover: 40,
-  latitude: 55.7558,
-  longitude: 37.6173,
   code: 1,
   fetchedAt: 1718452800000,
 };
 
+const successState = (location: string, latitude = 55.7558, longitude = 37.6173) =>
+  ({
+    status: 'success',
+    data: mappedData,
+    location,
+    latitude,
+    longitude,
+  }) as const;
+
 const createSearchResults = (overrides: Partial<LocationResponse> = {}): LocationResponse =>
   ({
-    results: [{ latitude: 55.7558, longitude: 37.6173 }],
+    results: [{ id: 1, name: 'Moscow', latitude: 55.7558, longitude: 37.6173 }],
     generationtime_ms: 0.5,
     ...overrides,
   }) as LocationResponse;
@@ -65,8 +72,8 @@ const createWeatherResponse = (overrides: Partial<WeatherResponse> = {}): Weathe
 const flush = () => act(async () => {});
 
 describe('useLocationWeather', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
+  beforeEach(() => {
+    vi.clearAllMocks();
   });
 
   describe('initial state', () => {
@@ -133,11 +140,7 @@ describe('useLocationWeather', () => {
       expect(result.current.state).toEqual({ status: 'loading' });
 
       await waitFor(() => {
-        expect(result.current.state).toEqual({
-          status: 'success',
-          data: mappedData,
-          location: 'Moscow',
-        });
+        expect(result.current.state).toEqual(successState('Moscow'));
       });
     });
 
@@ -153,11 +156,27 @@ describe('useLocationWeather', () => {
       });
 
       await waitFor(() => {
-        expect(result.current.state).toEqual({
-          status: 'success',
-          data: mappedData,
-          location: 'Saint Petersburg',
-        });
+        expect(result.current.state).toEqual(successState('Saint Petersburg'));
+      });
+    });
+
+    it('stores latitude and longitude from the first search result in the success state', async () => {
+      mockedSearch.mockResolvedValue(
+        createSearchResults({
+          results: [{ id: 1, name: 'Custom', latitude: -33.8688, longitude: -70.6693 }],
+        }),
+      );
+      mockedGetWeather.mockResolvedValue(createWeatherResponse());
+      mockedMap.mockReturnValue(mappedData);
+
+      const { result } = renderHook(() => useLocationWeather());
+
+      act(() => {
+        result.current.setParams({ location: 'Santiago', units: 'metric' });
+      });
+
+      await waitFor(() => {
+        expect(result.current.state).toEqual(successState('Santiago', -33.8688, -70.6693));
       });
     });
 
@@ -319,11 +338,7 @@ describe('useLocationWeather', () => {
       });
 
       await waitFor(() => {
-        expect(result.current.state).toEqual({
-          status: 'success',
-          data: mappedData,
-          location: 'Second',
-        });
+        expect(result.current.state).toEqual(successState('Second'));
       });
 
       await act(async () => {
@@ -331,20 +346,50 @@ describe('useLocationWeather', () => {
         await firstPromise;
       });
 
-      expect(result.current.state).toEqual({
-        status: 'success',
-        data: mappedData,
-        location: 'Second',
+      expect(result.current.state).toEqual(successState('Second'));
+    });
+
+    it('ignores an outdated weather response after a successful search (second requestId check)', async () => {
+      const holder: { resolve?: (value: WeatherResponse) => void } = {};
+      const firstWeatherPromise = new Promise<WeatherResponse>((resolve) => {
+        holder.resolve = resolve;
       });
+
+      mockedSearch.mockResolvedValueOnce(createSearchResults());
+      mockedGetWeather.mockReturnValueOnce(firstWeatherPromise);
+      mockedSearch.mockResolvedValueOnce(createSearchResults());
+      mockedGetWeather.mockResolvedValueOnce(createWeatherResponse());
+      mockedMap.mockReturnValue(mappedData);
+
+      const { result } = renderHook(() => useLocationWeather());
+
+      act(() => {
+        result.current.setParams({ location: 'First', units: 'metric' });
+      });
+
+      await waitFor(() => expect(mockedGetWeather).toHaveBeenCalledTimes(1));
+
+      act(() => {
+        result.current.setParams({ location: 'Second', units: 'metric' });
+      });
+
+      await waitFor(() => {
+        expect(result.current.state).toEqual(successState('Second'));
+      });
+
+      await act(async () => {
+        holder.resolve?.(createWeatherResponse());
+        await firstWeatherPromise;
+      });
+
+      expect(result.current.state).toEqual(successState('Second'));
     });
 
     it('ignores an error from an outdated request', async () => {
       const holder: {
-        resolve?: (value: LocationResponse) => void;
         reject?: (reason: unknown) => void;
       } = {};
-      const firstPromise = new Promise<LocationResponse>((resolve, reject) => {
-        holder.resolve = resolve;
+      const firstPromise = new Promise<LocationResponse>((_resolve, reject) => {
         holder.reject = reject;
       });
 
@@ -365,11 +410,7 @@ describe('useLocationWeather', () => {
       });
 
       await waitFor(() => {
-        expect(result.current.state).toEqual({
-          status: 'success',
-          data: mappedData,
-          location: 'Second',
-        });
+        expect(result.current.state).toEqual(successState('Second'));
       });
 
       await act(async () => {
@@ -377,11 +418,7 @@ describe('useLocationWeather', () => {
         await firstPromise.catch(() => {});
       });
 
-      expect(result.current.state).toEqual({
-        status: 'success',
-        data: mappedData,
-        location: 'Second',
-      });
+      expect(result.current.state).toEqual(successState('Second'));
     });
 
     it('aborts the previous request when params change', async () => {
@@ -471,11 +508,7 @@ describe('useLocationWeather', () => {
       });
 
       await waitFor(() => {
-        expect(result.current.state).toEqual({
-          status: 'success',
-          data: mappedData,
-          location: 'First',
-        });
+        expect(result.current.state).toEqual(successState('First'));
       });
 
       act(() => {
@@ -485,169 +518,8 @@ describe('useLocationWeather', () => {
       expect(result.current.state).toEqual({ status: 'loading' });
 
       await waitFor(() => {
-        expect(result.current.state).toEqual({
-          status: 'success',
-          data: mappedData,
-          location: 'Second',
-        });
+        expect(result.current.state).toEqual(successState('Second'));
       });
     });
-  });
-});
-
-describe('outdated request protection', () => {
-  it('ignores the response of an outdated request when the location changes quickly', async () => {
-    const holder: { resolve?: (value: LocationResponse) => void } = {};
-    const firstPromise = new Promise<LocationResponse>((resolve) => {
-      holder.resolve = resolve;
-    });
-
-    mockedSearch.mockReturnValueOnce(firstPromise);
-    mockedSearch.mockResolvedValueOnce(createSearchResults());
-    mockedGetWeather.mockResolvedValue(createWeatherResponse());
-    mockedMap.mockReturnValue(mappedData);
-
-    const { result } = renderHook(() => useLocationWeather());
-
-    act(() => {
-      result.current.setParams({ location: 'First', units: 'metric' });
-    });
-
-    act(() => {
-      result.current.setParams({ location: 'Second', units: 'metric' });
-    });
-
-    await waitFor(() => {
-      expect(result.current.state).toEqual({
-        status: 'success',
-        data: mappedData,
-        location: 'Second',
-      });
-    });
-
-    await act(async () => {
-      holder.resolve?.(createSearchResults());
-      await firstPromise;
-    });
-
-    expect(result.current.state).toEqual({
-      status: 'success',
-      data: mappedData,
-      location: 'Second',
-    });
-  });
-
-  it('ignores an outdated response after a successful search (second requestId check)', async () => {
-    const holder: { resolve?: (value: WeatherResponse) => void } = {};
-    const firstWeatherPromise = new Promise<WeatherResponse>((resolve) => {
-      holder.resolve = resolve;
-    });
-
-    mockedSearch.mockResolvedValueOnce(createSearchResults());
-    mockedGetWeather.mockReturnValueOnce(firstWeatherPromise);
-    mockedSearch.mockResolvedValueOnce(createSearchResults());
-    mockedGetWeather.mockResolvedValueOnce(createWeatherResponse());
-    mockedMap.mockReturnValue(mappedData);
-
-    const { result } = renderHook(() => useLocationWeather());
-
-    act(() => {
-      result.current.setParams({ location: 'First', units: 'metric' });
-    });
-
-    await waitFor(() => expect(mockedGetWeather).toHaveBeenCalledTimes(1));
-
-    act(() => {
-      result.current.setParams({ location: 'Second', units: 'metric' });
-    });
-
-    await waitFor(() => {
-      expect(result.current.state).toEqual({
-        status: 'success',
-        data: mappedData,
-        location: 'Second',
-      });
-    });
-
-    await act(async () => {
-      holder.resolve?.(createWeatherResponse());
-      await firstWeatherPromise;
-    });
-
-    expect(result.current.state).toEqual({
-      status: 'success',
-      data: mappedData,
-      location: 'Second',
-    });
-  });
-
-  it('ignores an error from an outdated request', async () => {
-    const holder: {
-      resolve?: (value: LocationResponse) => void;
-      reject?: (reason: unknown) => void;
-    } = {};
-    const firstPromise = new Promise<LocationResponse>((resolve, reject) => {
-      holder.resolve = resolve;
-      holder.reject = reject;
-    });
-
-    mockedSearch.mockReturnValueOnce(firstPromise);
-    mockedSearch.mockResolvedValueOnce(createSearchResults());
-    mockedGetWeather.mockResolvedValue(createWeatherResponse());
-    mockedMap.mockReturnValue(mappedData);
-    mockedGetErrorMsg.mockReturnValue('Stale error');
-
-    const { result } = renderHook(() => useLocationWeather());
-
-    act(() => {
-      result.current.setParams({ location: 'First', units: 'metric' });
-    });
-
-    act(() => {
-      result.current.setParams({ location: 'Second', units: 'metric' });
-    });
-
-    await waitFor(() => {
-      expect(result.current.state).toEqual({
-        status: 'success',
-        data: mappedData,
-        location: 'Second',
-      });
-    });
-
-    await act(async () => {
-      holder.reject?.(new Error('Stale failure'));
-      await firstPromise.catch(() => {});
-    });
-
-    expect(result.current.state).toEqual({
-      status: 'success',
-      data: mappedData,
-      location: 'Second',
-    });
-  });
-
-  it('aborts the previous request when params change', async () => {
-    mockedSearch.mockResolvedValue(createSearchResults());
-    mockedGetWeather.mockResolvedValue(createWeatherResponse());
-    mockedMap.mockReturnValue(mappedData);
-
-    const { result } = renderHook(() => useLocationWeather());
-
-    act(() => {
-      result.current.setParams({ location: 'First', units: 'metric' });
-    });
-
-    await waitFor(() => expect(mockedSearch).toHaveBeenCalledTimes(1));
-
-    const firstSignal = mockedSearch.mock.calls[0][1] as AbortSignal;
-
-    act(() => {
-      result.current.setParams({ location: 'Second', units: 'metric' });
-    });
-
-    await waitFor(() => expect(mockedSearch).toHaveBeenCalledTimes(2));
-
-    expect(firstSignal.aborted).toBe(true);
   });
 });

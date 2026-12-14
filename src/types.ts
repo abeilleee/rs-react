@@ -9,8 +9,6 @@ export interface Weather {
   uv_index: number;
   relative_humidity_2m: number | null;
   cloud_cover: number | null;
-  latitude: number;
-  longitude: number;
   code: number;
   fetchedAt: number;
 }
