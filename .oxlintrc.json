@@ -16,7 +16,7 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
     "react/self-closing-comp": "error",
-    "max-lines-per-function": ["warn", { "max": 100, "skipBlankLines": true, "skipComments": true }]
+    "max-lines-per-function": ["warn", { "max": 120, "skipBlankLines": true, "skipComments": true }]
   },
   "overrides": [
     {
