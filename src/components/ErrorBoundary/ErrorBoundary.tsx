@@ -30,12 +30,12 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <StateMessage message="Something went wrong" variant="error">
-          <>
+        <div className={s.container}>
+          <StateMessage message="Something went wrong" variant="error">
             <p className={s.message}>{this.state.error?.message ?? 'Unknown error'}</p>
             <Button onClick={this.handleReset}>Try again</Button>
-          </>
-        </StateMessage>
+          </StateMessage>
+        </div>
       );
     }
 
