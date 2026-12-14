@@ -1,24 +1,32 @@
 import { Button } from '@/components/Button';
-import type { Weather } from '@/types';
+import type { SavedLocation, Units, Weather } from '@/types';
+import { capitalize } from '@/utils/capitalize';
 import s from './WeatherCard.module.css';
-
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
 interface WeatherCardProps {
   city: string;
   data: Weather;
+  units: Units;
+  latitude: number;
+  longitude: number;
+  onSave: (payload: Omit<SavedLocation, 'status' | 'id' | 'error'>) => void;
 }
 
-export const WeatherCard = ({ city, data }: WeatherCardProps) => {
+export const WeatherCard = ({
+  city,
+  data,
+  units,
+  latitude,
+  longitude,
+  onSave,
+}: WeatherCardProps) => {
   const {
     temp,
     description,
-
     relative_humidity_2m,
     cloud_cover,
     apparent_temperature,
     uv_index,
-
     temp_units,
   } = data;
 
@@ -49,7 +57,19 @@ export const WeatherCard = ({ city, data }: WeatherCardProps) => {
         ))}
       </dl>
 
-      <Button>Save</Button>
+      <Button
+        onClick={() =>
+          onSave({
+            name: city,
+            units,
+            weather: data,
+            latitude,
+            longitude,
+          })
+        }
+      >
+        Save
+      </Button>
     </div>
   );
 };

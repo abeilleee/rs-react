@@ -10,7 +10,7 @@
 }
 
 .line {
-  background: var(--skeleton-bg, rgb(255 255 255 / 10%));
+  background: var(--skeleton-bg);
   border-radius: 6px;
   animation: pulse 1.4s ease-in-out infinite;
 }
