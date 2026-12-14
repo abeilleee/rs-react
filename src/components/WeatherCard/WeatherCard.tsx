@@ -3,7 +3,7 @@ import type { SavedLocation, Units, Weather } from '@/types';
 import { capitalize } from '@/utils/capitalize';
 import s from './WeatherCard.module.css';
 
-interface WeatherCardProps {
+export interface WeatherCardProps {
   city: string;
   data: Weather;
   units: Units;
