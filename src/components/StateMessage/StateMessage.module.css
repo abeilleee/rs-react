@@ -9,7 +9,9 @@
   border-radius: 12px;
   background: #f9fafb1c;
   color: var(--text-secondary);
+  min-height: 322px;
   height: 100%;
+  width: 100%;
 }
 
 .message {

@@ -17,7 +17,7 @@ html {
 }
 
 #root {
-  height: 100vh;
+  height: 100%;
 }
 
 body {
@@ -77,24 +77,22 @@ h6 {
   flex-direction: column;
   align-items: center;
   flex: 1;
-  gap: 40px;
+  min-height: 0;
+  gap: 30px;
 }
 
 .wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1200px;
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  /* flex: 1; */
-  min-height: 30vh;
-  align-items: stretch;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .wrapper {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
   }
 }
 

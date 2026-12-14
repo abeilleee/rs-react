@@ -1,8 +1,10 @@
 .section {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 320px;
+  gap: 10px;
+  width: 100%;
+  height: fit-content;
+  max-height: 68vh;
   padding: 12px;
   border-radius: 10px;
   background: radial-gradient(
@@ -14,8 +16,22 @@
   box-shadow: 0 4px 8px #0a051e2e;
 }
 
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 4px;
+  height: 28px;
+
+  button {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+  }
+}
+
 .title {
-  margin-bottom: 12px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -27,5 +43,10 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-height: 0;
+  gap: 15px;
+  overflow: auto;
+  padding: 0 4px;
+  min-height: 322px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
