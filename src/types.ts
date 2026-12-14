@@ -52,7 +52,7 @@ export interface CurrentWeather {
   cloud_cover: number;
 }
 
-interface CurrentWeatherUnits {
+export interface CurrentWeatherUnits {
   temperature_2m: string;
 }
 
