@@ -97,7 +97,6 @@ h6 {
 }
 
 .card {
-  flex: 1;
   border-radius: 10px;
   padding: 12px;
   background: radial-gradient(

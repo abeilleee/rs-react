@@ -45,8 +45,10 @@
   flex: 1;
   gap: 15px;
   overflow: auto;
-  padding: 0 4px;
+  padding-left: 12px;
+  padding-right: 2px;
   min-height: 322px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-gutter: stable;
 }
