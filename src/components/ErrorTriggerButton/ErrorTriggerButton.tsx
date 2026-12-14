@@ -10,7 +10,7 @@ export const ErrorTriggerButton = () => {
 
   return (
     <Button type="button" onClick={() => setShouldThrow(true)}>
-      Trigger error (demo)
+      Trigger error
     </Button>
   );
 };
