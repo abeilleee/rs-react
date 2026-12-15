@@ -79,3 +79,10 @@
 - useEffect per SavedLocationItem — the effect runs only while location.status === 'loading', aborts via AbortController on cleanup (unmount or status change), and reports back through onFetchSuccess/onFetchError
 - crypto.randomUUID() — the same city can be saved twice; a generated id keeps REMOVE/REFETCH unambiguous without depending on API fields.
 - **Concepts explained:** useReducer as a pure (state, action) => state function and why that makes transitions unit-testable without React; dispatching by id and guarding transitions on the current status to ignore stale responses; useCallback for stable handler identities passed to useEffect dependencies; AbortController cleanup in a per-item effect; crypto.randomUUID() availability; lazy initial state vs hydration effect.
+
+## 2026-12-15 — Unit tests for App and UI components
+
+- **Did:** Added Vitest/RTL tests for `App` (idle/loading/error/empty/success states, saved-locations rendering, clear action, search callback) and for `Button`, `ErrorTriggerButton`, `Footer`, `Header`, `Section`, `StateMessage`, and `SavedLocationItemSkeleton`. Updated `vite.config.ts` to exclude `src/**/index.ts` barrel files from coverage.
+- **Options considered:** `App` test isolation: mock hooks/child components to exercise App's composition and state branches vs. render the full tree. Component tests: assert user-visible behavior (roles/text/interaction) vs. implementation details (internal state/class structure). Not discussed in this session; choices are inferred from the staged code.
+- **Decision & justification:** Tests was added for the remaining components; component queries prefer accessible roles (getByRole) with container.querySelector only for structural elements without a role, hooks use renderHook, async edges use manually controlled promises, App is tested with mocked children/hooks per WeatherState branch.
+- **Concepts explained:** None in this session.
