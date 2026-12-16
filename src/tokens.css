@@ -1,0 +1,12 @@
+:root {
+  --text-primary: #000;
+  --bg-primary: #ffc0cb82;
+  --bg-secondary: #d51bdf22;
+  --duration-base: 0.2s;
+
+  /** Buttons */
+  --button-bg: #f192e9;
+  --button-bg-active: #d581ce;
+  --button-border-color: #000;
+  --button-shadow-color: #000;
+}
