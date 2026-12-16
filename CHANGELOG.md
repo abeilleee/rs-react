@@ -14,3 +14,11 @@
 - **Decision & justification:** Student chose Google Fonts Lato (body) + Lilita One (headings) — free, no local font files to bundle. Custom CSS reset was preferred over a library to keep dependencies minimal and control every rule explicitly.
 - **Concepts explained:** Why a custom reset is enough for this project.
 - **TODO:** - .
+
+## 2026-12-16 — Router setup: TanStack Router + page templates
+
+- **Did:** Installed and configured TanStack Router (`@tanstack/react-router`, `@tanstack/router-plugin`, `@tanstack/react-router-devtools`); configured `tanstackRouter()` plugin before `react()` in `vite.config.ts`; replaced `App.tsx` with `RouterProvider` in `src/main.tsx` and registered router types via `declare module`; created `src/routes/__root.tsx` (Header + `<Outlet />` + Footer + `notFoundComponent`), `src/routes/index.tsx`, `src/routes/about.tsx`; scaffolded `NotFoundPage` and `global.module.css` (`layout`/`main`).
+- **Options considered:** React Router (declarative/data mode) vs TanStack Router.
+- **Decision & justification:** Student chose TanStack Router for convenient file-based routing, auto root tree generation via vite-plugin, typed search params, and typed path params — `<Link to>` and `useNavigate()` are checked at compile time, invalid routes and missing/wrong params are caught before runtime.
+- **Concepts explained:** Why `tanstackRouter()` must precede `react()` in Vite plugins.
+- **TODO:** Decide URL schema for pagination + details.
