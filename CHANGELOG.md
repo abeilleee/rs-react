@@ -22,3 +22,11 @@
 - **Decision & justification:** Student chose TanStack Router for convenient file-based routing, auto root tree generation via vite-plugin, typed search params, and typed path params — `<Link to>` and `useNavigate()` are checked at compile time, invalid routes and missing/wrong params are caught before runtime.
 - **Concepts explained:** Why `tanstackRouter()` must precede `react()` in Vite plugins.
 - **TODO:** Decide URL schema for pagination + details.
+
+## 2026-12-17 — About and NotFound pages + header navigation
+
+- **Did:** Styled `AboutPage` (author/course links) and `NotFoundPage` (404 code, message, "Back to main" link). Updated `Header` to show Catalog/About nav links with active-link styling (`data-status="active"`), made title a link to `/`, and adjusted shared layout/tokens/global link styles (`global.module.css`, `index.css`, `tokens.css`, header/about/not-found CSS modules).
+- **Options considered:** Nav active-state styling approach.
+- **Decision & justification:** About — per task spec: author, GitHub link, and course link. 404 — per task spec: clear message and a link back to the app. Active nav styling via `data-status="active"` — intentional choice for TanStack Router.
+- **Concepts explained:** None in this session.
+- **TODO:** -.

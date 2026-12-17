@@ -2,6 +2,8 @@
   --text-primary: #000;
   --bg-primary: #ffc0cb82;
   --bg-secondary: #d51bdf22;
+  --link-color: #319687;
+  --link-color-hover: #3bbca9;
   --duration-base: 0.2s;
 
   /** Buttons */
