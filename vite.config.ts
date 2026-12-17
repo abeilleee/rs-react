@@ -13,17 +13,26 @@
  * ===================== /AI-COACH-RULES =====================
  */
 /// <reference types="vitest/config" />
+import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  server: {
+    open: true,
+  },
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: './vitest.setup.ts',
-    css: true,
+    css: false,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
@@ -34,7 +43,15 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
-      exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
+      include: ['src/**/*.{js,jsx,ts,tsx}'],
+      exclude: [
+        'src/main.tsx',
+        'src/vite-env.d.ts',
+        '**/*.config.*',
+        '**/*.test.{ts,tsx}',
+        'src/**/index.ts',
+        'src/icons/**',
+      ],
     },
   },
 });

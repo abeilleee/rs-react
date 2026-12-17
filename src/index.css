@@ -1,0 +1,109 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  color: var(--text-primary);
+}
+
+#root {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  background: #463d83;
+  background: radial-gradient(at right bottom, #463d83 0%, #142951 51%, #16171b 100%);
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+  padding: 0 12px;
+}
+
+.layout > main {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  gap: 30px;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.card {
+  border-radius: 10px;
+  padding: 12px;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(255 255 255 / 6%) 0%,
+    rgb(255 255 255 / 8%) 70%,
+    rgb(255 255 255 / 11%) 100%
+  );
+  box-shadow: 0 4px 8px rgb(10 5 30 / 18%);
+}

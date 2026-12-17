@@ -1,0 +1,90 @@
+.container {
+  height: 87px;
+  padding: 14px;
+}
+
+@media screen and (max-width: 500px) {
+  .container {
+    height: 100px;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.line {
+  background: var(--skeleton-bg);
+  border-radius: 6px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.name {
+  width: 120px;
+  max-width: 60%;
+  height: 16px;
+}
+
+.updated {
+  width: 120px;
+  height: 12px;
+}
+
+.temp {
+  width: 45px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 2px 0 0;
+}
+
+.detail {
+  width: 70px;
+  height: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    animation: none;
+  }
+}
