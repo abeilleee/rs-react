@@ -30,3 +30,11 @@
 - **Decision & justification:** About — per task spec: author, GitHub link, and course link. 404 — per task spec: clear message and a link back to the app. Active nav styling via `data-status="active"` — intentional choice for TanStack Router.
 - **Concepts explained:** None in this session.
 - **TODO:** -.
+
+## 2026-12-17 — API layer & error handling
+
+- **Did:** Implemented the API layer and a unified error-message mapper for UI display: `fetchData<T>` — generic fetch wrapper, `fetchCharacters({page})`, `fetchCharacter(id)`, `HttpError` extends Error — carries status, sets name = 'HttpError', message HTTP error: ${status}, `getErrorMessage(error: unknown): string | null` — maps error types to user-friendly text.
+- **Options considered:** (1) Error representation: A) throw raw Response / status codes; B) custom HttpError class with status; C) return { ok, data, error } result objects. Chose B — keeps status available for UI, and lets getErrorMessage discriminate by instanceof. (2) Abort/timeout handling: A) treat all errors uniformly; B) special-case DOMException names before generic mapping. Chose B — AbortError must return null (not an error message) so cancelled requests don't flash UI errors; TimeoutError gets its own message. (3) URL construction: A) string concatenation; B) URL + searchParams. Chose B — safer encoding, cleaner page param handling, consistent with fetchCharacter string template for path-only URLs.
+- **Decision & justification:** Centralized fetch in fetchData<T> so every endpoint gets the same ok-check and HttpError contract; getErrorMessage is a pure function (easily unit-tested) that returns string | null, letting callers decide whether to render or ignore (null = no UI error). HttpError as a class (not plain object) enables reliable instanceof checks across module boundaries.
+- **Concepts explained:** Why AbortError returns null rather than a message — cancellation is not a failure. Generic fetchData<T> + as T cast — caller owns the DTO type. new URL(BASE_URL) + searchParams — proper query-string encoding vs manual concatenation.
+- **TODO:** Implement `getErrorMessage` + shared hook + wire loading/error UI in catalog page; handle AbortError on unmount.
