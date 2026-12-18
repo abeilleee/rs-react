@@ -5,5 +5,5 @@ import { test, expect } from '@playwright/test';
 // paginate the list, open and close a detail view, search, and hit a 404.
 test('app loads and shows the starting heading', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Rick & Morty Characters/iu })).toBeVisible();
 });
