@@ -54,3 +54,11 @@
 - **Decision & justification:** "Extracted the logic into a universal hook to reuse it. Cancellation is not treated as an error (just return); 404 sets status to `empty`. Added signal.aborted checks before setState — fetchData passes signal to fetch, so abort() cancels the request and rejects with AbortError, but a narrow window remains between response.json() resolving and setState; the guards also protect against a fetchFn that doesn't respect the signal." (student's words)
 - **Concepts explained:** AbortController/AbortSignal — how cancellation propagates through fetch; why AbortError is not treated as an error; the race between async resolution and effect cleanup.
 - **TODO:** Fix - .
+
+## 2026-12-18 — Search bar, debounce, URL sync, wire hooks to Main
+
+- **Did:** Added `SearchBar` (controlled input) and `useDebounce` (400ms); wired `MainPage` to URL search params (`page`, `search`) via `useSearch`/`validateSearch`; debounced input updates URL (`page` reset to 1), URL search value syncs back to input.
+- **Options considered:** Search/page in URL search params vs local component state. Task requires search params in the URL; no other options discussed in chat.
+- **Decision & justification:** "Stored in URL because the task requires search params in the URL. Debounce so we don't send a request on every typed letter. On new search reset page to 1. Input and URL are synced: debounced value changes URL, and URL change updates input value (adjusting state when a prop/URL changes pattern)." (student's words)
+- **Concepts explained:** "Adjusting state when a prop changes" pattern (render-time guard) vs calling `setState` inside `useEffect`.
+- **TODO:** `Pagination` is a placeholder; decide URL schema for pagination + details.

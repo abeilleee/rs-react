@@ -15,4 +15,7 @@
   --button-bg-active: #d581ce;
   --button-border-color: #000;
   --button-shadow-color: #000;
+
+  /** SearchBar */
+  --input-border-active-color: #3bbca9;
 }
