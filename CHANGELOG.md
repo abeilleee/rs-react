@@ -46,3 +46,11 @@
 - **Decision & justification:** Discriminated union State<T> (loading | error | empty | success) — it gives an exhaustive switch and prevents accessing state.data without narrowing the type. Card is a link as a whole so that clicking navigates to the detail page. Badge and Message were extracted for separation of concerns and cleaner code. (student's words)
 - **Concepts explained:** None in this session.
 - **TODO:** `Card` link `id` param is a placeholder until details route/URL schema is decided; decide URL schema for pagination + details.
+
+## 2026-12-18 — useRequest / useCharacters / useCharacter hooks
+
+- **Did:** Added generic `useRequest<T>` (fetch with `AbortController`) and thin `useCharacters`/`useCharacter` hooks that provide a stable `fetchFn` via `useCallback`. Added signal.aborted guards before every setState in useRequest to prevent stale updates.
+- **Options considered:** Whether to guard setState with signal.aborted. Without guards, a race is possible when fetchFn resolves (or rejects with a non-AbortError) after the effect cleanup has already called controller.abort() — the stale setState would overwrite the new request's state. Considered: (a) no guards, relying on fetch rejecting with AbortError — rejected, because it assumes fetchFn always respects the signal and leaves a narrow window between response.json() resolution and setState; (b) requestId ref + abort — more robust but more code; (c) signal.aborted guards before each setState — chosen as a cheap, explicit safeguard that covers both the "fetchFn ignores signal" case and the microtask window.
+- **Decision & justification:** "Extracted the logic into a universal hook to reuse it. Cancellation is not treated as an error (just return); 404 sets status to `empty`. Added signal.aborted checks before setState — fetchData passes signal to fetch, so abort() cancels the request and rejects with AbortError, but a narrow window remains between response.json() resolving and setState; the guards also protect against a fetchFn that doesn't respect the signal." (student's words)
+- **Concepts explained:** AbortController/AbortSignal — how cancellation propagates through fetch; why AbortError is not treated as an error; the race between async resolution and effect cleanup.
+- **TODO:** Fix - .

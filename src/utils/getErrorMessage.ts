@@ -17,6 +17,10 @@ export const getErrorMessage = (error: unknown): string | null => {
   }
 
   if (error instanceof HttpError) {
+    if (error.status === 404) {
+      return null;
+    }
+
     return `Server responded with an error ${error.status}. Please try again.`;
   }
 
