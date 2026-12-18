@@ -18,7 +18,8 @@
   --button-shadow-color: #000;
 
   /** SearchBar */
-  --input-border-hover-color: #3196877c;
+  --input-border-color: #31968752;
+  --input-border-hover-color: #3ab6a3ac;
   --input-border-active-color: #3bbca9;
 }
 
