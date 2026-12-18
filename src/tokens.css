@@ -9,6 +9,7 @@
   --card-bg: #ffffff49;
   --danger-color: #c83232;
   --duration-base: 0.2s;
+  --pulse-animation: pulse;
 
   /** Buttons */
   --button-bg: #f192e9;
@@ -17,5 +18,17 @@
   --button-shadow-color: #000;
 
   /** SearchBar */
+  --input-border-hover-color: #3196877c;
   --input-border-active-color: #3bbca9;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }

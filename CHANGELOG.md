@@ -62,3 +62,11 @@
 - **Decision & justification:** "Stored in URL because the task requires search params in the URL. Debounce so we don't send a request on every typed letter. On new search reset page to 1. Input and URL are synced: debounced value changes URL, and URL change updates input value (adjusting state when a prop/URL changes pattern)." (student's words)
 - **Concepts explained:** "Adjusting state when a prop changes" pattern (render-time guard) vs calling `setState` inside `useEffect`.
 - **TODO:** `Pagination` is a placeholder; decide URL schema for pagination + details.
+
+## 2026-12-19 — Pagination implemented
+
+- **Did:** Implemented `Pagination` (Prev/Next + page numbers) and `getPagination` helper; added `PaginationSkeleton`. `MainPage` renders pagination above/below the catalog when state is `loading` or `success`. Page is read from URL search (`page`) and updated via `navigate` with `replace: true` and `resetScroll: false`; clicks are clamped to `[1, pages]`; pagination is hidden when there is no `pages` value or only 1 page.
+- **Options considered:** (1) Prev/Next only — simple, uses `info.next/prev`; (2) Page numbers + Prev/Next — shows total pages, allows jumping, uses `info.pages`. Criteria: UX with many pages, task requirements, API provides `info.pages/next/prev`, `page` already in URL.
+- **Decision & justification:** "Chose page numbers + Prev/Next. If there are many pages it's more convenient to see how many pages there are and switch directly to the needed one." (student's words)
+- **Concepts explained:** None in this session.
+- **TODO:** Decide URL schema for details (`?details=` vs route param) and wire `Card` link; add unit/E2E tests for pagination/routing.

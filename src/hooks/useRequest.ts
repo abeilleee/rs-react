@@ -20,6 +20,8 @@ export const useRequest = <T>({ fetchFn }: UseRequestProps<T>) => {
     const { signal } = controller;
 
     const getData = async () => {
+      setState({ status: 'loading' });
+
       try {
         const data = await fetchFn(signal);
 

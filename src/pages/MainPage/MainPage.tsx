@@ -10,7 +10,9 @@ export const MainPage = () => {
   const { page, search } = useSearch({ from: '/' });
   const navigate = useNavigate({ from: '/' });
   const { state } = useCharacters({ page: page ?? 1, search });
-  const showPagination = state.status === 'success' || state.status === 'loading';
+  const isLoading = state.status === 'loading';
+  const showPagination = state.status === 'success' || isLoading;
+  const pages = state.status === 'success' ? state.data.info.pages : undefined;
 
   useEffect(() => {
     if (page === undefined) {
@@ -24,9 +26,9 @@ export const MainPage = () => {
   return (
     <div className={s.container}>
       <SearchBar />
-      {showPagination && <Pagination />}
+      {showPagination && <Pagination pages={pages} loading={isLoading} />}
       <Catalog state={state} />
-      {showPagination && <Pagination />}
+      {showPagination && <Pagination pages={pages} loading={isLoading} />}
     </div>
   );
 };

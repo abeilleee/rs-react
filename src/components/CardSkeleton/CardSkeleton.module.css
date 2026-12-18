@@ -12,7 +12,7 @@
 .box,
 .line {
   background: var(--skeleton-color-bg);
-  animation: pulse 1.2s ease-in-out infinite;
+  animation: var(--pulse-animation) 1.2s ease-in-out infinite;
 }
 
 .box {
@@ -40,15 +40,4 @@
 .value {
   width: 80%;
   height: 13px;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
 }
