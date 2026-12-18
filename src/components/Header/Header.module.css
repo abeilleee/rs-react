@@ -13,13 +13,12 @@
   height: var(--header-height);
   padding: 8px 16px;
 
-  font-family: 'Lilita One', sans-serif;
-
   background: var(--bg-secondary);
 }
 
 .title {
-  font-size: 30px;
+  font-family: 'Lilita One', sans-serif;
+  font-size: 32px;
   font-weight: 800;
   color: var(--header-text-color);
 
