@@ -1,9 +1,13 @@
 :root {
   --text-primary: #000;
+  --text-secondary: #8b8989;
   --bg-primary: #ffc0cb82;
   --bg-secondary: #d51bdf22;
   --link-color: #319687;
   --link-color-hover: #3bbca9;
+  --skeleton-color-bg: #52a88d33;
+  --card-bg: #ffffff49;
+  --danger-color: #c83232;
   --duration-base: 0.2s;
 
   /** Buttons */

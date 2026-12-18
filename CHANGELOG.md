@@ -38,3 +38,11 @@
 - **Decision & justification:** Centralized fetch in fetchData<T> so every endpoint gets the same ok-check and HttpError contract; getErrorMessage is a pure function (easily unit-tested) that returns string | null, letting callers decide whether to render or ignore (null = no UI error). HttpError as a class (not plain object) enables reliable instanceof checks across module boundaries.
 - **Concepts explained:** Why AbortError returns null rather than a message — cancellation is not a failure. Generic fetchData<T> + as T cast — caller owns the DTO type. new URL(BASE_URL) + searchParams — proper query-string encoding vs manual concatenation.
 - **TODO:** Implement `getErrorMessage` + shared hook + wire loading/error UI in catalog page; handle AbortError on unmount.
+
+## 2026-12-18 — Catalog, Card, Badge, Message components
+
+- **Did:** Added `Catalog` (renders UI by request state), `Card` (character card with image fallback, status badge, details), `Badge` (status variant), `Message` (info/error block), `CardSkeleton`.
+- **Options considered:** Not discussed in this chat (implementation and rationale reported by student).
+- **Decision & justification:** Discriminated union State<T> (loading | error | empty | success) — it gives an exhaustive switch and prevents accessing state.data without narrowing the type. Card is a link as a whole so that clicking navigates to the detail page. Badge and Message were extracted for separation of concerns and cleaner code. (student's words)
+- **Concepts explained:** None in this session.
+- **TODO:** `Card` link `id` param is a placeholder until details route/URL schema is decided; decide URL schema for pagination + details.
