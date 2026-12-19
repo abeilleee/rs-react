@@ -12,7 +12,7 @@ export const Route = createFileRoute('/')({
     const pageNum = Number(search.page);
 
     return {
-      page: Number.isFinite(pageNum) && pageNum >= 1 ? Math.floor(pageNum) : undefined,
+      page: Number.isFinite(pageNum) && pageNum >= 1 ? Math.floor(pageNum) : 1,
       search: typeof search.search === 'string' && search.search !== '' ? search.search : undefined,
     };
   },

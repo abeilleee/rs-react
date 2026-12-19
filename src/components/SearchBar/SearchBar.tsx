@@ -17,15 +17,25 @@ export const SearchBar = () => {
   }
 
   useEffect(() => {
+    if (debouncedValue !== query) {
+      return;
+    }
+
+    const next = debouncedValue.trim() || undefined;
+
+    if (next === search) {
+      return;
+    }
+
     navigate({
       search: (prev) => ({
         ...prev,
         page: 1,
-        search: debouncedValue.trim() || undefined,
+        search: next,
       }),
       replace: true,
     });
-  }, [navigate, debouncedValue]);
+  }, [debouncedValue, search, navigate, query]);
 
   return (
     <div className={s.container}>
