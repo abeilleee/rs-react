@@ -10,3 +10,20 @@
   flex-direction: column;
   padding: 0 12px;
 }
+
+.catalog {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  width: 100%;
+}
+
+.catalog > * {
+  min-width: 0;
+}
+
+@media screen and (max-width: 740px) {
+  .catalog {
+    flex-direction: column;
+  }
+}

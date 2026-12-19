@@ -1,4 +1,4 @@
-import type { CharactersResponseDto } from '@/types';
+import { type CharacterDto, type CharactersResponseDto } from '@/types';
 import { HttpError } from './HttpError';
 
 const BASE_URL = 'https://rickandmortyapi.com/api/character';
@@ -33,7 +33,7 @@ export const fetchCharacters = async (
 
 export const fetchCharacter = async (id: number, signal?: AbortSignal) => {
   const url = `${BASE_URL}/${id}`;
-  const data = await fetchData(url, signal);
+  const data = await fetchData<CharacterDto>(url, signal);
 
   return data;
 };

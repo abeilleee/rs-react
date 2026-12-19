@@ -4,14 +4,9 @@
   align-items: center;
   justify-content: center;
 
-  width: 60%;
+  width: 90%;
+  max-width: 800px;
   padding: 0 5px;
-}
-
-@media (max-width: 768px) {
-  .container {
-    width: 100%;
-  }
 }
 
 .input {

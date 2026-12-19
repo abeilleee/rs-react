@@ -70,3 +70,11 @@
 - **Decision & justification:** "Chose page numbers + Prev/Next. If there are many pages it's more convenient to see how many pages there are and switch directly to the needed one." (student's words)
 - **Concepts explained:** None in this session.
 - **TODO:** Decide URL schema for details (`?details=` vs route param) and wire `Card` link; add unit/E2E tests for pagination/routing.
+
+## 2026-12-20 — Master-detail via Outlet (Feature 4)
+
+- **Did:** Made `/characters` a layout route that renders `MainPage` (list + search + pagination) and an `<Outlet />` beside it; added child route `/characters/$characterId` that renders `DetailedPage` (loads by param via `useCharacter`, shows skeleton on loading, message on error/empty, `Card` on success). `Card` links to the detail route with `params` and `search: true`; close button navigates to `/characters` with `search: true` so `page/search` stay in the URL.
+- **Options considered:** Parent layout route rendering the list + detail child with a param via `Outlet` (keeps list visible) vs a separate detail view. Criteria: detail must be a route with a param rendered via `Outlet` beside the list; URL must reflect page + selected item; `page/search` must survive open/close; no item selected on first load. Reading: `docs/router.md` (Basic Routing, Hooks) + TanStack Router file-based routing docs.
+- **Decision & justification:** "Chose /characters as the root route because TanStack Router does not allow the root / route (index.tsx) to act as a layout with an Outlet, so /characters was used as the parent route with the dynamic $characterId child. Added `/` index route/redirect to catalog." (student's words)
+- **Concepts explained:** None in this session.
+- **TODO:** Add unit/E2E tests for pagination, detail open/close, search, 404.

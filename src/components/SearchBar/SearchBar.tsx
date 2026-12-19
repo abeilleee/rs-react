@@ -4,11 +4,11 @@ import { useDebounce } from '@/hooks/useDebounce';
 import s from './SearchBar.module.css';
 
 export const SearchBar = () => {
-  const { search } = useSearch({ from: '/' });
+  const { search } = useSearch({ from: '/characters' });
   const [query, setQuery] = useState(search ?? '');
   const [prevSearch, setPrevSearch] = useState(search);
   const debouncedValue = useDebounce(query);
-  const navigate = useNavigate({ from: '/' });
+  const navigate = useNavigate();
 
   // Sync input value with URL when search changes externally
   if (search !== prevSearch) {
@@ -28,6 +28,7 @@ export const SearchBar = () => {
     }
 
     navigate({
+      to: '.',
       search: (prev) => ({
         ...prev,
         page: 1,

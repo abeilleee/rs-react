@@ -3,6 +3,7 @@ import { CardSkeleton } from '@/components/CardSkeleton';
 import { Message } from '@/components/Message';
 import type { State } from '@/hooks/useRequest';
 import type { CharactersResponseDto } from '@/types';
+import { cn } from '@/utils/cn';
 import s from './Catalog.module.css';
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
 const SKELETON_COUNT = 8;
 
 export const Catalog = ({ state }: Props) => {
+  const isMessage = state.status === 'empty' || state.status === 'error';
+
   const renderContent = () => {
     switch (state.status) {
       case 'empty':
@@ -30,5 +33,5 @@ export const Catalog = ({ state }: Props) => {
     }
   };
 
-  return <div className={s.container}>{renderContent()}</div>;
+  return <div className={cn(s.container, isMessage && s.flex)}>{renderContent()}</div>;
 };

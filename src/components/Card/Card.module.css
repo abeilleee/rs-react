@@ -7,7 +7,7 @@
   gap: 10px;
 
   width: 250px;
-  height: 410px;
+  height: 350px;
   border: 2px solid #000;
   border-radius: 6px;
 
@@ -19,9 +19,19 @@
   transition: all var(--duration-base);
 }
 
-.card:hover:not(:disabled) {
+.card:hover:not(:disabled, .detailed) {
   transform: translate(1px, 1px);
   box-shadow: 0 0 0 #000;
+}
+
+.detailed {
+  cursor: default;
+
+  position: relative;
+
+  width: 340px;
+  height: 684px;
+  min-height: 480px;
 }
 
 .box {
@@ -38,6 +48,10 @@
   background: #f0f2f5;
 }
 
+.detailed .box {
+  height: 350px;
+}
+
 .image {
   display: block;
   width: 100%;
@@ -48,7 +62,7 @@
 .status {
   position: absolute;
   top: 5px;
-  right: 5px;
+  left: 5px;
 }
 
 .body {
@@ -61,10 +75,20 @@
   padding: 0 10px 10px;
 }
 
+.detailed .body {
+  gap: 16px;
+  padding: 0 14px 14px;
+}
+
 .name {
   overflow: hidden;
+  font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.detailed .name {
+  font-size: 22px;
 }
 
 .details {
@@ -83,6 +107,44 @@
   padding-bottom: 6px;
 }
 
+.detailed .row {
+  grid-template-columns: 90px 1fr;
+}
+
+.close {
+  cursor: pointer;
+
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  right: 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  border: 2px solid #000;
+  border-radius: 6px;
+
+  line-height: 1;
+
+  box-shadow: 2px 2px 0 #000;
+
+  transition: all var(--duration-base);
+
+  &:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 #000;
+  }
+}
+
+.created {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
 .row:not(:last-child)::after {
   content: '';
 
@@ -98,6 +160,7 @@
 
 .label {
   font-size: 13px;
+  font-weight: 800;
   color: var(--text-secondary);
   text-transform: uppercase;
 }

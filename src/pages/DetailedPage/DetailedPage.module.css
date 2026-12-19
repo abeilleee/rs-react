@@ -1,0 +1,30 @@
+.container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  min-width: 360px;
+  margin-top: 122px;
+  padding: 22px 10px;
+}
+
+@media screen and (max-width: 740px) {
+  .container {
+    align-self: center;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 340px;
+    margin-top: 0;
+  }
+}
+
+.sticky {
+  position: sticky;
+  top: 22px;
+
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+}

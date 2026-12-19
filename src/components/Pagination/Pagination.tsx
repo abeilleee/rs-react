@@ -12,8 +12,8 @@ interface Props {
 }
 
 export const Pagination = ({ pages, loading }: Props) => {
-  const { page = 1 } = useSearch({ from: '/' });
-  const navigate = useNavigate({ from: '/' });
+  const { page = 1 } = useSearch({ from: '/characters' });
+  const navigate = useNavigate();
 
   if (loading) {
     return <PaginationSkeleton />;
@@ -36,6 +36,7 @@ export const Pagination = ({ pages, loading }: Props) => {
     }
 
     navigate({
+      to: '.',
       search: (prev) => ({ ...prev, page: clamped }),
       replace: true,
       resetScroll: false,

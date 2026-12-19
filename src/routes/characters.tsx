@@ -1,12 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { MainPage } from '@/pages/MainPage';
+import g from '@/global.module.css';
 
 type CatalogSearch = {
   page?: number;
   search?: string;
 };
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/characters')({
   component: RouteComponent,
   validateSearch: (search: Record<string, unknown>): CatalogSearch => {
     const pageNum = Number(search.page);
@@ -19,5 +20,10 @@ export const Route = createFileRoute('/')({
 });
 
 function RouteComponent() {
-  return <MainPage />;
+  return (
+    <div className={g.catalog}>
+      <MainPage />
+      <Outlet />
+    </div>
+  );
 }
