@@ -12,13 +12,21 @@ export const DetailedPage = () => {
   const renderContent = () => {
     switch (state.status) {
       case 'empty':
-        return <Message variant="info">Character not found</Message>;
+        return (
+          <div className={s.wrapper}>
+            <Message variant="info">Character not found</Message>
+          </div>
+        );
 
       case 'loading':
         return <CardSkeleton variant="detailed" />;
 
       case 'error':
-        return <Message variant="error">{state.message}</Message>;
+        return (
+          <div className={s.wrapper}>
+            <Message variant="error">{state.message}</Message>
+          </div>
+        );
 
       case 'success':
         return <Card character={state.data} variant="detailed" />;

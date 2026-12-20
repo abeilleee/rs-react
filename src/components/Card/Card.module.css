@@ -26,12 +26,9 @@
 
 .detailed {
   cursor: default;
-
   position: relative;
-
   width: 340px;
-  height: 684px;
-  min-height: 480px;
+  min-height: 626px;
 }
 
 .box {
