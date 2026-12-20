@@ -38,7 +38,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: './vitest.setup.ts',
+    setupFiles: ['./vitest.setup.ts', './src/tests/setupTests.ts'],
     css: {
       modules: {
         classNameStrategy: 'non-scoped',
