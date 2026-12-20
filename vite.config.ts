@@ -57,7 +57,17 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
-      exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
+      exclude: [
+        'src/main.tsx',
+        'src/vite-env.d.ts',
+        '**/*.config.*',
+        '**/*.test.{ts,tsx}',
+        'src/**/index.ts',
+        'src/mocks/**',
+        'src/icons/**',
+        'src/**/types.ts/**',
+        'src/**/contants.ts/**',
+      ],
     },
   },
 });
