@@ -1,10 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { character1, character2, charactersPage1, charactersPage2 } from '@/tests/fixtures';
 import { BASE_URL } from '@/api/api';
-
-const HTTP_STATUS = {
-  NOT_FOUND: 404,
-} as const;
+import { HTTP_STATUS } from '@/constants';
 
 export const handlers = [
   http.get(BASE_URL, ({ request }) => {

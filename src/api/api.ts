@@ -1,7 +1,7 @@
 import { type CharacterDto, type CharactersResponseDto } from '@/types';
 import { HttpError } from './HttpError';
 
-const BASE_URL = 'https://rickandmortyapi.com/api/character';
+export const BASE_URL = 'https://rickandmortyapi.com/api/character';
 
 const fetchData = async <T>(url: string | URL, signal?: AbortSignal): Promise<T> => {
   const response = await fetch(url, { signal });
