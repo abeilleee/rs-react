@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { HttpError } from '@/api/HttpError';
 import { getErrorMessage } from '@/utils/getErrorMessage';
+import { HTTP_STATUS } from '@/constants';
 
 export type State<T> =
   | { status: 'empty' }
@@ -35,7 +36,7 @@ export const useRequest = <T>({ fetchFn }: UseRequestProps<T>) => {
           return;
         }
 
-        if (error instanceof HttpError && error.status === 404) {
+        if (error instanceof HttpError && error.status === HTTP_STATUS.NOT_FOUND) {
           setState({ status: 'empty' });
 
           return;

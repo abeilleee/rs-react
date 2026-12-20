@@ -3,6 +3,7 @@ import { server } from '@/mocks/server';
 import { character1, charactersPage1 } from '@/tests/fixtures';
 import { fetchCharacter, fetchCharacters, BASE_URL } from './api';
 import { HttpError } from './HttpError';
+import { HTTP_STATUS } from '@/constants';
 
 describe('fetchCharacters', () => {
   it('returns the characters page', async () => {
@@ -54,19 +55,27 @@ describe('fetchCharacters', () => {
 
   it('throws HttpError with the status on a non-ok response', async () => {
     server.use(
-      http.get(BASE_URL, () => HttpResponse.json({ error: 'Server error' }, { status: 500 })),
+      http.get(BASE_URL, () =>
+        HttpResponse.json({ error: 'Server error' }, { status: HTTP_STATUS.SERVER_ERROR }),
+      ),
     );
 
     await expect(fetchCharacters({ page: 1 })).rejects.toThrow(HttpError);
-    await expect(fetchCharacters({ page: 1 })).rejects.toMatchObject({ status: 500 });
+    await expect(fetchCharacters({ page: 1 })).rejects.toMatchObject({
+      status: HTTP_STATUS.SERVER_ERROR,
+    });
   });
 
   it('throws HttpError(404) on a 404 response', async () => {
     server.use(
-      http.get(BASE_URL, () => HttpResponse.json({ error: 'Not found' }, { status: 404 })),
+      http.get(BASE_URL, () =>
+        HttpResponse.json({ error: 'Not found' }, { status: HTTP_STATUS.NOT_FOUND }),
+      ),
     );
 
-    await expect(fetchCharacters({ page: 1 })).rejects.toMatchObject({ status: 404 });
+    await expect(fetchCharacters({ page: 1 })).rejects.toMatchObject({
+      status: HTTP_STATUS.NOT_FOUND,
+    });
   });
 
   it('passes the AbortSignal to fetch and rejects on abort', async () => {
@@ -100,10 +109,10 @@ describe('fetchCharacter', () => {
   it('throws HttpError(404) when the character is not found', async () => {
     server.use(
       http.get(`${BASE_URL}/:id`, () =>
-        HttpResponse.json({ error: 'Character not found' }, { status: 404 }),
+        HttpResponse.json({ error: 'Character not found' }, { status: HTTP_STATUS.NOT_FOUND }),
       ),
     );
 
-    await expect(fetchCharacter(999)).rejects.toMatchObject({ status: 404 });
+    await expect(fetchCharacter(999)).rejects.toMatchObject({ status: HTTP_STATUS.NOT_FOUND });
   });
 });

@@ -1,4 +1,5 @@
 import { HttpError } from '@/api/HttpError';
+import { HTTP_STATUS } from '@/constants';
 
 /**
  * Returns a user-friendly error message, or null if the error is an AbortError (a cancelled request)
@@ -17,7 +18,7 @@ export const getErrorMessage = (error: unknown): string | null => {
   }
 
   if (error instanceof HttpError) {
-    if (error.status === 404) {
+    if (error.status === HTTP_STATUS.NOT_FOUND) {
       return null;
     }
 
