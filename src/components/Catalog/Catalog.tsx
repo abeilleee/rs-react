@@ -33,5 +33,13 @@ export const Catalog = ({ state }: Props) => {
     }
   };
 
-  return <div className={cn(s.container, isMessage && s.flex)}>{renderContent()}</div>;
+  return (
+    <div
+      className={cn(s.container, isMessage && s.flex)}
+      data-testid="catalog"
+      data-status={state.status}
+    >
+      {renderContent()}
+    </div>
+  );
 };

@@ -78,3 +78,12 @@
 - **Decision & justification:** "Chose /characters as the root route because TanStack Router does not allow the root / route (index.tsx) to act as a layout with an Outlet, so /characters was used as the parent route with the dynamic $characterId child. Added `/` index route/redirect to catalog." (student's words)
 - **Concepts explained:** None in this session.
 - **TODO:** Add unit/E2E tests for pagination, detail open/close, search, 404.
+
+## 2026-12-20 — E2E specs implementation (Feature 9)
+
+- **Did:** Added `e2e/` specs, page objects, fixtures, and the API mock. Covered the key user journeys: paginating the list, opening and closing a detail view, searching, and hitting a 404.
+- **Options considered:** E2E structure — inline selectors vs POM + shared auto-fixture; detail locator — unscoped `h3.first()` vs scope via data-testid; `goto()` readiness — pagination visible vs container status; default-page test — URL-only vs additional UI assertion; 404 spec — with/without API mock. Reading: `docs/README.md` → Playwright (locators, fixtures).
+- **Decision & justification:** For structure, the student chose POM for reusable actions and moved the auto-fixture into a separate file so it can be reused in most other tests that need the API mocked beforehand. The default-page test intentionally checks only the URL because `page=1` by default is the behavior under test. The 404 spec needs no API mock because it is a non-existent route. `goto()` waits on container status. For the detail locator: "the detail card shares its `<h3>` name heading with list cards, so a role/name locator would also match the list card; `data-testid="character-detail"` scopes the locator to the detail view only and works even when the list is rendered beside it." (student's words)
+- **Concepts explained:** Role-based locators vs CSS attribute selectors; web-first assertions; why an unscoped `.first()` heading can pass without proving the detail view rendered; auto-fixture API mocking; readiness waits via explicit status attributes.
+- **Skills used:** /e2e-review
+- **TODO:** -.

@@ -44,8 +44,13 @@ export const Pagination = ({ pages, loading }: Props) => {
   };
 
   return (
-    <nav className={s.container}>
-      <button className={s.page} disabled={page <= 1} onClick={() => goToPage(page - 1)}>
+    <nav className={s.container} aria-label="Pagination">
+      <button
+        className={s.page}
+        disabled={page <= 1}
+        onClick={() => goToPage(page - 1)}
+        aria-label="Previous page"
+      >
         <Chevron direction="left" />
       </button>
       <button className={cn(s.page, page === 1 && s.active)} onClick={() => goToPage(1)}>
@@ -65,7 +70,12 @@ export const Pagination = ({ pages, loading }: Props) => {
       <button className={cn(s.page, page === pages && s.active)} onClick={() => goToPage(pages)}>
         {pages}
       </button>
-      <button className={s.page} disabled={page >= pages} onClick={() => goToPage(page + 1)}>
+      <button
+        className={s.page}
+        disabled={page >= pages}
+        onClick={() => goToPage(page + 1)}
+        aria-label="Next page"
+      >
         <Chevron direction="right" />
       </button>
     </nav>

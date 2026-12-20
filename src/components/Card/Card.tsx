@@ -62,9 +62,12 @@ export const Card = ({ character, variant = 'compact' }: Props) => {
   };
 
   const card = (
-    <article className={cn(s.card, isDetailed && s.detailed)}>
+    <article
+      className={cn(s.card, isDetailed && s.detailed)}
+      data-testid={isDetailed ? 'character-detail' : 'character-card'}
+    >
       {isDetailed && (
-        <button type="button" className={s.close} onClick={handleClose}>
+        <button type="button" className={s.close} onClick={handleClose} aria-label="Close details">
           ✕
         </button>
       )}
