@@ -87,3 +87,19 @@
 - **Concepts explained:** Role-based locators vs CSS attribute selectors; web-first assertions; why an unscoped `.first()` heading can pass without proving the detail view rendered; auto-fixture API mocking; readiness waits via explicit status attributes.
 - **Skills used:** /e2e-review
 - **TODO:** -.
+
+## 2026-12-20 — Unit tests (API, utils, components) + MSW setup
+
+- **Did:** Set up **MSW** for API mocking in tests (`src/mocks/handlers.ts`, `src/mocks/server.ts`, `src/tests/setupTests.ts`, fixtures) and updated Vitest config/excludes. Added unit tests for `getErrorMessage`, API layer (`src/api/api.test.ts`, including request/error handling with mocked API), and UI components (`Badge`, `Button`, `CardSkeleton`, `Footer`, `Header`, `Message`, `PaginationSkeleton`, `AboutPage`).
+- **Options considered:** MSW vs. manual `vi.mock`/`vi.spyOn` on the API module (and vs. `msw/node` + fetch interception).
+- **Decision & justification:** Chose **MSW** because it mocks at the network level, handlers can be reused across tests and environments, and per-test overrides (e.g. error responses) are simple via `server.use(...)`.
+- **Concepts explained: ** MSW request handlers, `server.use()` overrides, `setupServer` in `setupTests.ts`.
+- **TODO:** - .
+
+## 2026-12-21 — Unit tests (routing, pages, hooks, components)
+
+- **Did:** Added routing unit tests (`src/tests/routes/routing.test.tsx`, route test utils) covering route rendering/navigation scenarios. Added unit tests for `useRequest` hook, pages (`MainPage`, `DetailedPage`, `NotFoundPage`), and components/helpers (`Card`, `Catalog`, `Pagination`, `getPagination`, `SearchBar`). Continued using **MSW**/test fixtures where API mocking was needed.
+- **Options considered:** For routing tests — render the full app with a real router vs. render via a test-only helper that creates a TanStack Router with `createMemoryHistory` and mounts `RouterProvider.
+- **Decision & justification:** Followed the **TanStack Router testing docs** and built `renderWithFileRoutes` / `createTestRouterFromFiles` around `createRouter({ routeTree, history: createMemoryHistory({ initialEntries: [initialLocation] }) })` + `RouterProvider`. This keeps routing tests isolated and fast.
+- **Concepts explained:** TanStack Router testing with `createMemoryHistory` + `RouterProvider` vs. React Router's `MemoryRouter`.
+- **TODO:** Verify coverage thresholds.
