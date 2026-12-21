@@ -1,0 +1,174 @@
+.card {
+  cursor: pointer;
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 250px;
+  height: 350px;
+  border: 2px solid #000;
+  border-radius: 6px;
+
+  color: var(--text-primary);
+
+  background-color: var(--card-bg);
+  box-shadow: 3px 3px 0 #000;
+
+  transition: all var(--duration-base);
+}
+
+.card:hover:not(:disabled, .detailed) {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 #000;
+}
+
+.detailed {
+  cursor: default;
+  position: relative;
+  width: 340px;
+  min-height: 626px;
+}
+
+.box {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 100%;
+  height: 230px;
+  border-bottom: 2px solid #000;
+
+  color: var(--link-color);
+
+  background: #f0f2f5;
+}
+
+.detailed .box {
+  height: 350px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.status {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.body {
+  overflow: hidden;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 0 10px 10px;
+}
+
+.detailed .body {
+  gap: 16px;
+  padding: 0 14px 14px;
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detailed .name {
+  font-size: 22px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 67px 1fr;
+  gap: 6px;
+
+  padding-bottom: 6px;
+}
+
+.detailed .row {
+  grid-template-columns: 90px 1fr;
+}
+
+.close {
+  cursor: pointer;
+
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  right: 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  border: 2px solid #000;
+  border-radius: 6px;
+
+  line-height: 1;
+
+  box-shadow: 2px 2px 0 #000;
+
+  transition: all var(--duration-base);
+
+  &:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 #000;
+  }
+}
+
+.created {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.row:not(:last-child)::after {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 1px;
+
+  background: #0000001f;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.value {
+  overflow: hidden;
+
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

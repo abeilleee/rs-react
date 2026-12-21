@@ -1,0 +1,21 @@
+.container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+
+  height: 100%;
+}
+
+.code {
+  font-family: 'Lilita one', sans-serif;
+  font-size: 72px;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 24px;
+  text-align: center;
+}

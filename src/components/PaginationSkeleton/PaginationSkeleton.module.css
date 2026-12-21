@@ -1,0 +1,11 @@
+.skeleton {
+  display: flex;
+
+  width: 350px;
+  height: 36px;
+  border-radius: 3px;
+
+  background: var(--skeleton-color-bg);
+
+  animation: var(--pulse-animation) 1.2s ease-in-out infinite;
+}

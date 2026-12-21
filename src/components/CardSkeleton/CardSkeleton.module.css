@@ -1,0 +1,53 @@
+.skeleton {
+  pointer-events: none;
+  cursor: default;
+  border-color: transparent;
+  box-shadow: 3px 3px 0 transparent;
+}
+
+.skeleton:hover {
+  transform: none;
+}
+
+.box,
+.line {
+  background: var(--skeleton-color-bg);
+  animation: var(--pulse-animation) 1.2s ease-in-out infinite;
+}
+
+.box {
+  border-bottom: 2px solid transparent;
+}
+
+.row:not(:last-child)::after {
+  background: none;
+}
+
+.line {
+  border-radius: 3px;
+}
+
+.name {
+  width: 70%;
+  height: 20px;
+}
+
+.name-detailed {
+  width: 60%;
+  height: 26px;
+}
+
+.label {
+  width: 100%;
+  height: 13px;
+}
+
+.value {
+  width: 80%;
+  height: 13px;
+}
+
+.created {
+  width: 40%;
+  height: 12px;
+}

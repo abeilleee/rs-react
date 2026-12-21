@@ -1,0 +1,68 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+}
+
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: Lato, sans-serif;
+  font-size: 16px;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  font-family: Lato, sans-serif;
+  font-weight: 800;
+  color: var(--link-color);
+  text-decoration: none;
+
+  transition: color var(--duration-base);
+
+  &:hover {
+    color: var(--link-color-hover);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}

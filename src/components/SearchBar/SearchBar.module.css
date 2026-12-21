@@ -1,0 +1,33 @@
+.container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  width: 90%;
+  max-width: 800px;
+  padding: 0 5px;
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 4px;
+  border: 2px solid var(--input-border-color);
+  border-radius: 6px;
+
+  outline: none;
+
+  transition:
+    border var(--duration-base),
+    background-color var(--duration-base);
+
+  &:hover {
+    border-color: var(--input-border-hover-color);
+  }
+
+  &:focus {
+    border-color: var(--input-border-active-color);
+    background-color: #fff;
+  }
+}

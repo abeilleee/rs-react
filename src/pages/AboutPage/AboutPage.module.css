@@ -1,0 +1,28 @@
+.wrapper {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 0;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  padding: 12px;
+  border: 2px solid var(--button-border-color);
+  border-radius: 6px;
+
+  background-color: #ffffff49;
+}
+
+.text {
+  line-height: 1.9;
+  text-align: center;
+}
