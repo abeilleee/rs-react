@@ -1,31 +1,32 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { PaginationSkeleton } from './PaginationSkeleton';
 
 describe('PaginationSkeleton', () => {
   it('renders a nav element', () => {
-    const { container } = render(<PaginationSkeleton />);
-    expect(container.querySelector('nav')).toBeInTheDocument();
+    render(<PaginationSkeleton />);
+    expect(screen.getByRole('navigation', { hidden: true })).toBeInTheDocument();
   });
 
   it('applies the container class to the nav', () => {
-    const { container } = render(<PaginationSkeleton />);
-    expect(container.querySelector('nav')).toHaveClass('container');
+    render(<PaginationSkeleton />);
+    expect(screen.getByRole('navigation', { hidden: true })).toHaveClass('container');
   });
 
   it('is hidden from assistive technologies', () => {
-    const { container } = render(<PaginationSkeleton />);
-    expect(container.querySelector('nav')).toHaveAttribute('aria-hidden', 'true');
+    render(<PaginationSkeleton />);
+    expect(screen.getByRole('navigation', { hidden: true })).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('renders a skeleton span inside the nav', () => {
-    const { container } = render(<PaginationSkeleton />);
-    const skeleton = container.querySelector('nav span');
+    render(<PaginationSkeleton />);
+    const nav = screen.getByRole('navigation', { hidden: true });
+    const skeleton = nav.firstElementChild;
     expect(skeleton).toBeInTheDocument();
     expect(skeleton).toHaveClass('skeleton');
   });
 
   it('renders no text content', () => {
-    const { container } = render(<PaginationSkeleton />);
-    expect(container.textContent?.trim()).toBe('');
+    render(<PaginationSkeleton />);
+    expect(screen.getByRole('navigation', { hidden: true }).textContent?.trim()).toBe('');
   });
 });
