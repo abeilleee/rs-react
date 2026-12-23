@@ -1,7 +1,7 @@
 import { type Product } from '@/types';
 import { HttpError } from './HttpError';
 
-const BASE_URL = 'https://fakestoreapi.com/products';
+export const BASE_URL = 'https://fakestoreapi.com/products';
 
 const fetchData = async <T>(url: string | URL, signal?: AbortSignal): Promise<T> => {
   const response = await fetch(url, { signal });
