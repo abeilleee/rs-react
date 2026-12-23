@@ -1,0 +1,23 @@
+:root {
+  --footer-height: 60px;
+}
+
+.footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+
+  height: var(--footer-height);
+  padding: 8px 10px;
+}
+
+.logo {
+  width: 25px;
+  height: 25px;
+  transition: transform var(--duration-base);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}

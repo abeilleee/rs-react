@@ -1,0 +1,20 @@
+:root {
+  --duration-base: 0.3s;
+}
+
+:root,
+[data-theme='light'] {
+  --bg-page: #fff;
+  --text-primary: #000;
+  --text-secondary: #868686;
+  --button-bg: #111;
+  --button-color: #fff;
+}
+
+[data-theme='dark'] {
+  --bg-page: #1b1b1b;
+  --text-primary: #fff;
+  --text-secondary: #949393;
+  --button-bg: #fff;
+  --button-color: #000;
+}
