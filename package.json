@@ -22,6 +22,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@types/node": "^26.6.12",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
