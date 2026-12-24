@@ -1,0 +1,49 @@
+.tabs {
+  display: flex;
+  gap: 16px;
+  padding: 10px 12px;
+}
+
+.tab {
+  cursor: pointer;
+
+  position: relative;
+
+  padding: 4px 0;
+  border: none;
+
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  background: none;
+
+  transition: color var(--duration-base) ease;
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform-origin: left;
+    transform: scaleX(0);
+
+    height: 1px;
+
+    background: currentcolor;
+
+    transition: transform var(--duration-base) ease;
+  }
+
+  &:hover::after,
+  &[aria-selected='true']::after {
+    transform: scaleX(1);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--text-primary);
+  }
+}
