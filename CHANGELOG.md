@@ -15,3 +15,33 @@
 - **Decision & justification:** Theme lives in Context, cart lives in the store. Theme changes rarely and is read by one component ThemeSwitcher. So using context is not a problem for this case.
 - **Concepts explained:** Context has no selective subscription; toggling the theme attribute on `<html>` inside a `useEffect` is the permitted direct DOM access.
 - **TODO:** Add unit tests for the theme context and E2E theme-toggle coverage.
+
+## 2026-12-23 — API layer and API unit tests
+
+- **Did:** Implemented the API layer (`28ee9a6`): `src/api/api.ts` with `fetchProducts(signal)` against `https://fakestoreapi.com/products` and a generic `fetchData<T>` helper that throws `HttpError` on non-ok responses; `src/api/HttpError.ts`; `Product` type in `src/types.ts`; `getErrorMessage` in `src/utils/getErrorMessage.ts` mapping `AbortError`, `TimeoutError`, `HttpError`, `TypeError` and unknown errors to user-facing messages; and `useFetchProducts` with a discriminated `State` (`loading` / `error` / `success`) plus `AbortController` cleanup. Added API tests (`21da111`): `src/api/api.test.ts` (success payload, requested URL, abort signal forwarding, `HttpError` status, rethrown network/abort errors with stubbed `fetch`) and `src/utils/getErrorMessage.test.ts` (all error branches), exported `BASE_URL`, and added `HTTP_STATUS` constants in `src/constants.ts`.
+- **Options considered:**
+  - Data source: external FakeStore API vs local `products.json`. Criteria: dependency on the network/service availability, reproducibility of tests and E2E, what the task asks for.
+  - Error/abort handling: a dedicated `fetchData<T>` + `HttpError` + `getErrorMessage` + `AbortController` vs inline `response.ok` checks and rethrowing raw errors. Criteria: where errors turn into user-facing messages, behaviour on cancellation/unmount, testability.
+  - Where fetching lives: a separate `useFetchProducts` hook with `loading | error | success` vs fetching inside a component. Criteria: reuse, lifecycle/cleanup, how data reaches the catalog. Reading: `docs/README.md`, `docs/state-management.md`.
+  - Unit testing strategy: direct tests of `fetchProducts` with stubbed `fetch` + tests of `getErrorMessage` vs exercising network behaviour through components/hooks with RTL vs hitting the real API. Criteria: what the test proves, isolation from the network, determinism, coverage of error branches. Reading: `docs/README.md` → Vitest / React Testing Library.
+- **Decision & justification:**
+  - FakeStore API — "The task specifies this API, so I think it's better to use the real type rather than a JSON file."
+  - Dedicated fetchData<T> + HttpError + getErrorMessage + AbortController — "Extracting the error into a separate class lets me distinguish errors by type."
+  - Separate useFetchProducts hook — "It's convenient to isolate the state there."
+  - Direct API tests with stubbed fetch + getErrorMessage unit tests — "For this case it was overkill to add MSW; a local fetch stub was enough."
+- **Concepts explained:** None.
+- **TODO:** - .
+
+## 2026-12-24 — Card, Loader, catalog store and category tabs
+
+- **Did:** `be87660` added `Card` (image fallback, clamped title/description, price formatting, "Add to Cart" placeholder button) and `Loader`, two icons, and `--card-bg` / `--error-text-color` tokens for light/dark themes. `72284be` added `zustand` and the catalog store (`products: Map<Category, Product[]>`, `activeTab`, `loading`, `error`, `getProducts`, `setActiveTab`), the `createSelectors` helper, `mapProducts`, `Category`/`RawCategory` types and `CATEGORY_MAP`, and the `Catalog`, `Tabs` and `Grid` components wired into `App`; removed `useFetchProducts` (fetching moved into `getProducts`).
+- **Options considered:**
+  - State library: Redux Toolkit vs Zustand. Criteria: structure vs boilerplate, selective subscriptions (partial updates), immutability model, persistence middleware, store testing/reset between tests; note this pairs with the query library in Task 4 (Redux → RTK Query, Zustand → TanStack Query) without steering. Reading: `docs/state-management.md` → _Theory_ (both paths) and _Questions to weigh_.
+  - Store shape and where fetching lives: separate catalog slice vs one combined store.
+  - Selector API: generated per-field `use.*` selectors via `createSelectors` vs hand-written selectors passed to `useStore` vs subscribing to the whole store. Criteria: type safety, selective subscription clarity, boilerplate/maintenance. Reading: `docs/state-management.md` → Zustand guide.
+- **Decision & justification:**
+  - Zustand — "Chosen due to its simplicity and consistency, and because I plan to use TanStack Query in the future."
+  - Catalog store shape and `getProducts` in the store — "Chose a Map for O(1) lookup of filtered products. Removed the hook because I use the Zustand store for the catalog; all the tab logic lives in the store."
+  - `createSelectors` — "Using autogeneration as suggested in the Zustand docs. It gives more readability than explicit selectors. When activeTab changes, only Tabs and Grid re-render — Catalog itself stays subscribed only to loading, error and getProducts.".
+- **Concepts explained:** Selective subscriptions via per-field selectors; grouping server data by category for O(1) lookup vs deriving from a flat array.
+- **TODO:** -.
