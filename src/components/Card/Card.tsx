@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Button } from '@/components/Button';
+import { InputNumber } from '@/components/InputNumber';
 import { CartIcon } from '@/icons/cart.icon';
 import { ImageIcon } from '@/icons/image.icon';
+import { selectProductQuantity, useCartStore, useCartStoreBase } from '@/store/cart.store';
 import type { Product } from '@/types';
 import s from './Card.module.css';
 
@@ -11,6 +13,11 @@ interface Props {
 
 export const Card = ({ product }: Props) => {
   const [imgError, setImgError] = useState(false);
+  const addItem = useCartStore.use.addItem();
+  const decrementItem = useCartStore.use.decrementItem();
+  const setCartOpen = useCartStore.use.setCartOpen();
+  const quantity = useCartStoreBase(selectProductQuantity(product.id));
+  const isInCart = quantity > 0;
   const { title, price, description, category, image } = product;
 
   return (
@@ -41,9 +48,20 @@ export const Card = ({ product }: Props) => {
           </p>
         </div>
         <p className={s.price}>${price.toFixed(2)}</p>
-        <Button onClick={() => {}} icon={<CartIcon />}>
-          Add to Cart
-        </Button>
+        {isInCart ? (
+          <div className={s.footer}>
+            <Button onClick={() => setCartOpen(true)}>Open Cart</Button>
+            <InputNumber
+              value={quantity}
+              onIncrement={() => addItem(product)}
+              onDecrement={() => decrementItem(product.id)}
+            />
+          </div>
+        ) : (
+          <Button onClick={() => addItem(product)} icon={<CartIcon />}>
+            Add to Cart
+          </Button>
+        )}
       </div>
     </article>
   );

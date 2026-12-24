@@ -45,3 +45,15 @@
   - `createSelectors` — "Using autogeneration as suggested in the Zustand docs. It gives more readability than explicit selectors. When activeTab changes, only Tabs and Grid re-render — Catalog itself stays subscribed only to loading, error and getProducts.".
 - **Concepts explained:** Selective subscriptions via per-field selectors; grouping server data by category for O(1) lookup vs deriving from a flat array.
 - **TODO:** -.
+
+## 2026-12-25 — Cart store, UI, and persistence
+
+- **Did:** Added Zustand cart store (`items` as `Map<productId, { product, quantity }>`, add/decrement/remove/clear, `isCartOpen`) with derived `selectCartTotal`/`selectCartCount` and per-product `selectProductQuantity(id)`; built `Cart`, `CartItem`, `InputNumber` and wired cart controls into `Header` and `Card`.
+- **Options considered:**
+  - Store shape / slices (cart item shape, what is derived). Criteria: what selectors components need, what is stored vs derived (totals/count). Reading: `docs/state-management.md` (Zustand guide).
+  - Cart persistence: Zustand `persist` middleware vs custom `localStorage` sync. Criteria: where sync/rehydration lives, testability. Reading: `docs/state-management.md`.
+- **Decision & justification:**
+  - Cart item stores product + quantity; per-product quantity selector — "Map gives O(1) lookup by product.id. Totals and count are derived in selectors, not stored, to avoid duplicated state that can drift. Per-product quantity selector. selectProductQuantity(id) returns a primitive (number), so a card re-renders only when its own quantity changes (Object.is compares the result, not the Map). This satisfies `adding an item doesn't needlessly re-render unrelated UI`".
+  - Zustand `persist` + custom serializer — "Map is not JSON-serializable natively, so the replacer tags it as { kind: 'Map', value: entries } and the reviver restores it on read. localStorage only ever sees plain JSON; the store keeps the Map API. partialize persists only items — isCartOpen and actions are not written."
+- **Concepts explained:** Selective subscriptions with per-item selectors (only affected card rerenders when its quantity changes).
+- **TODO:** unit tests, e2e tests.

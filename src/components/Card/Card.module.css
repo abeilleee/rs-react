@@ -84,3 +84,9 @@
   padding: 8px 0;
   font-size: 20px;
 }
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+}
