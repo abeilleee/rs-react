@@ -27,7 +27,12 @@ export const CartItem = memo(({ item }: Props) => {
         </div>
       </div>
       <div className={s.right}>
-        <button type="button" className={s.remove} onClick={() => removeItem(item.product.id)}>
+        <button
+          type="button"
+          className={s.remove}
+          onClick={() => removeItem(item.product.id)}
+          aria-label="Remove item"
+        >
           <CrossIcon />
         </button>
         <InputNumber
