@@ -19,6 +19,8 @@
   --card-bg: #eaeaea;
   --error-text-color: #df5b5b;
   --cart-bg: #fff;
+  --tooltip-color: #fff;
+  --tooltip-bg: #222;
 }
 
 [data-theme='dark'] {
@@ -36,4 +38,6 @@
   --card-bg: #3c3c3c9f;
   --error-text-color: #e04c4c;
   --cart-bg: #2e2e2e;
+  --tooltip-color: #000;
+  --tooltip-bg: #fff;
 }

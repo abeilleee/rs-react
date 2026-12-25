@@ -39,13 +39,9 @@ export const Card = ({ product }: Props) => {
       </div>
       <div className={s.info}>
         <span className={s.category}>{category}</span>
-        <div className={s.body}>
-          <h3 className={s.title} title={title}>
-            {title}
-          </h3>
-          <p className={s.description} title={description}>
-            {description}
-          </p>
+        <div className={s.body} data-title={title} data-description={description}>
+          <h3 className={s.title}>{title}</h3>
+          <p className={s.description}>{description}</p>
         </div>
         <p className={s.price}>${price.toFixed(2)}</p>
         {isInCart ? (
