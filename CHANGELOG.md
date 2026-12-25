@@ -80,3 +80,14 @@
   - "page.route with a local product fixture for reproducibility: the external API may be unavailable or change prices/titles, breaking assertions; the spec tests UI logic, not API availability; no flake risk in CI. Downside: doesn't test the real fetch/integration, but that's not the goal of E2E Task 3."
 - **Concepts explained:** Playwright browser context isolation; network stubbing with `page.route`; behaviour-level assertions vs integration with an external API; role-based locators.
 - **TODO:** - .
+
+## 2026-12-25 — Context-vs-store rationale (Feature 6)
+
+- **Did:** Added the written rationale below, authored by the student.
+
+_Why Theme Lives in Context and Cart Lives in the Store._
+
+1. **Frequency of change**. Theme changes rarely; the cart changes often. useTheme is used only in ThemeSwitcher and Footer, and the theme value changes only on user click and is applied via data-theme on <html> in ThemeProvider.tsx:17.
+2. **Context has no selective subscription.** When the ThemeContext.Provider value changes, React re-renders every consumer of that context — regardless of whether the part of the value they read actually changed. Context has no "slice subscription" mechanism: useContext(ThemeContext) returns the entire value object, and any change to it is a new reference that invalidates all subscribers.
+3. **Conclusion for theme**. It changes rarely (on click), has few consumers (ThemeSwitcher, Footer), and most of the work goes into data-theme on <html> (ThemeProvider.tsx:17). The lack of selective subscription is cheap here: "re-render everyone" means re-rendering two components.
+4. **Conclusion for cart** (Zustand with selectors). It changes often and has many independent consumers. Selectors return primitives - selectProductQuantity(id) (cart.store.ts:113) and selectCartCount (Header.tsx:8) and are compared with Object.is, so Header re-renders only when the count changes, and a product row re-renders only when that product's quantity changes. It is important to read through a selector rather than useCartStore() as a whole: a selector that returns a new object breaks selective subscription.
