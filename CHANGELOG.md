@@ -57,3 +57,11 @@
   - Zustand `persist` + custom serializer — "Map is not JSON-serializable natively, so the replacer tags it as { kind: 'Map', value: entries } and the reviver restores it on read. localStorage only ever sees plain JSON; the store keeps the Map API. partialize persists only items — isCartOpen and actions are not written."
 - **Concepts explained:** Selective subscriptions with per-item selectors (only affected card rerenders when its quantity changes).
 - **TODO:** unit tests, e2e tests.
+
+## 2026-12-25 — Unit tests for components, stores and theme context
+
+- **Did:** Added Vitest + RTL tests across all three layers: stores (`cart.store.test.ts` — add/decrement/remove/clear, `setCartOpen`, derived selectors `selectCartTotal`/`selectCartCount`/`selectProductQuantity`, `persist` serialization and rehydration from `localStorage`; `catalog.store.test.ts` — `setActiveTab`, `getProducts` success/loading/error and duplicate-fetch guard); theme Context (`ThemeProvider.test.tsx` — initialization from `getTheme`, `[data-theme]` on `<html>`, updates via `setTheme` + `setTheme` persistence, context consumption via `useTheme`, plus `useTheme.test.tsx` and `themeStorage.test.ts`); components (`Card`, `Header`, `Grid`, `Tabs`, `Cart`, `CartItem`, `InputNumber`, `Button`, `Loader`, `ThemeSwitcher`, `Footer`, `CatalogPage`, `App` — rendering, user interactions, store wiring, `MemoryRouter` for `Link`, image fallback, cart open/close). `pnpm test`: 21 files / 113 tests passing; `pnpm coverage`: 99.58% statements, 94.8% branches, 100% functions, 99.57% lines (above the task's thresholds); `pnpm lint` clean.
+- **Options considered:** No new gated decision in this step; follows the previously logged unit-testing strategy (Vitest/RTL with stubbed `fetch`/store dependencies rather than MSW; see 2026-12-23 API layer entry).
+- **Decision & justification:** Unresolved (not student's call) — no new gated decision; tests implement Feature 8 using the already logged strategy.
+- **Concepts explained:** Testing store actions and derived selectors directly vs through components; wrapping `Link`-using components in `MemoryRouter`; mocking API/storage boundaries to keep tests deterministic.
+- **TODO:** E2E specs (Playwright).
