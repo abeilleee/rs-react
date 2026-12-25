@@ -65,3 +65,18 @@
 - **Decision & justification:** Unresolved (not student's call) — no new gated decision; tests implement Feature 8 using the already logged strategy.
 - **Concepts explained:** Testing store actions and derived selectors directly vs through components; wrapping `Link`-using components in `MemoryRouter`; mocking API/storage boundaries to keep tests deterministic.
 - **TODO:** E2E specs (Playwright).
+
+## 2026-12-25 — E2E scope, structure and network handling
+
+- **Did:** Implemented four Playwright journeys against the built app (`pnpm build && pnpm preview` via `webServer`): `e2e/cart.spec.ts` (add to cart + badge, change quantity + `2 pcs`), `e2e/persistence.spec.ts` (cart survives category tab switch, cart open/close via Escape, and reload), `e2e/theme.spec.ts` (`data-theme` on `<html>` and `aria-checked` on the switch). Added `e2e/helpers.ts` and `e2e/fixtures.ts` with the fixed two-product fixture, `page.route` stub for `https://fakestoreapi.com/products`, and `addFirstToCart`, `openCart`, `expectCartCount`, `toggleTheme`. `pnpm e2e`: 4 passed; `pnpm lint` and `pnpm format` clean.
+- **Options considered:**
+  - Scope & structure: exactly the four Feature 9 journeys vs extending drafts with bonus cases (remove, clear all, reload as separate specs) vs one file per feature. Criteria: what Feature 9 requires, what "persists across navigation" means given there is no router in `src/App.tsx`, `localStorage` isolation between tests, duplication of locators. Reading: `docs/TASK.md` → Feature 9; `docs/README.md` → Playwright links.
+  - Spec organization: POM classes vs plain specs vs a shared function helper (`e2e/helpers.ts`) with `addFirstToCart`, `openCart`, `expectCartCount`, `toggleTheme`. Criteria: number of specs/pages, tolerance for duplicated locators.
+  - Network handling: `page.route` with a local product fixture vs hitting the real FakeStore API. Criteria: reproducibility of data and assertions, what the spec proves, CI reliability. Reading: `docs/README.md` → Mock APIs.
+- **Decision & justification:**
+  - "Feature 9 requires exactly four journeys: add to cart, change quantity, cart persists across navigation, theme toggle. Bonus cases (remove, clear all, reload) are optional and don't affect scoring. Since there is no router, 'persists across navigation' means switching category tabs and opening/closing the cart; reload is persistence (Feature 7). Covered all three aspects of state persistence across transitions."
+  - "No POM classes — only 4 specs. Compromise: a shared e2e/helpers.ts with addFirstToCart, openCart, expectCartCount, toggleTheme — removes duplication without page classes."
+  - "localStorage isolation: Playwright creates a new browser context per test, so no explicit localStorage.clear() is needed; test.beforeEach with page.goto('/')."
+  - "page.route with a local product fixture for reproducibility: the external API may be unavailable or change prices/titles, breaking assertions; the spec tests UI logic, not API availability; no flake risk in CI. Downside: doesn't test the real fetch/integration, but that's not the goal of E2E Task 3."
+- **Concepts explained:** Playwright browser context isolation; network stubbing with `page.route`; behaviour-level assertions vs integration with an external API; role-based locators.
+- **TODO:** - .
