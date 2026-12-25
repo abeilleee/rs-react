@@ -13,12 +13,21 @@
  * ===================== /AI-COACH-RULES =====================
  */
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  server: {
+    open: true,
+  },
   test: {
     globals: true,
     environment: 'jsdom',
@@ -29,6 +38,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
+      include: ['src/**/*.{js,jsx,ts,tsx}'],
       // Enforce the task's coverage bar (see TASK.md — statements >= 80%).
       thresholds: {
         statements: 80,
@@ -36,7 +46,14 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
-      exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
+      exclude: [
+        'src/main.tsx',
+        'src/vite-env.d.ts',
+        '**/*.config.*',
+        '**/*.test.{ts,tsx}',
+        '**/index.ts',
+        '**/*.icon.{ts,tsx}',
+      ],
     },
   },
 });

@@ -1,0 +1,92 @@
+.switcher {
+  --switcher-w: 76px;
+  --switcher-h: 38px;
+  --thumb-size: 30px;
+  --pad: 4px;
+  --icon-offset: 10px;
+  --icon-size: 20px;
+
+  cursor: pointer;
+
+  position: relative;
+
+  width: var(--switcher-w);
+  height: var(--switcher-h);
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+
+  background: var(--switcher-bg);
+  box-shadow: var(--switcher-box-shadow);
+
+  transition: background var(--duration-base) ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.thumb {
+  position: absolute;
+  z-index: 1;
+  top: var(--pad);
+  left: var(--pad);
+
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: 50%;
+
+  background: var(--switcher-thumb-bg);
+  box-shadow: var(--switcher-thumb-shadow);
+
+  transition:
+    transform var(--duration-base) cubic-bezier(0.4, 0, 0.2, 1),
+    background var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+}
+
+.switcher[data-theme='dark'] .thumb {
+  transform: translateX(calc(var(--switcher-w) - var(--thumb-size) - var(--pad) * 2));
+}
+
+.icon {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+
+  color: var(--icon-color);
+
+  transition:
+    color var(--duration-base) ease,
+    opacity var(--duration-base) ease;
+}
+
+.icon svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.sun {
+  right: var(--icon-offset);
+}
+
+.moon {
+  left: var(--icon-offset);
+}
+
+.switcher:hover .thumb {
+  box-shadow:
+    0 3px 5px rgb(0 0 0 / 22%),
+    inset 0 1px 1px rgb(255 255 255 / 90%);
+}
+
+.switcher:active .thumb {
+  transform: scale(0.96);
+}
+
+.switcher[data-theme='dark']:active .thumb {
+  transform: translateX(calc(var(--switcher-w) - var(--thumb-size) - var(--pad) * 2)) scale(0.96);
+}

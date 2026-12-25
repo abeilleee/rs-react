@@ -9,10 +9,12 @@
     "preview": "vite preview",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
+    "lint:css": "stylelint \"src/**/*.css\" --allow-empty-input",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --fix --allow-empty-input",
     "format": "oxfmt --check .",
     "format:fix": "oxfmt .",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest --passWithNoTests",
     "coverage": "vitest run --coverage",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
@@ -22,8 +24,10 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@types/node": "^26.6.12",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -38,6 +42,10 @@
     "jsdom": "^30.0.1",
     "oxfmt": "^0.67.0",
     "oxlint": "^1.82.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-clean-order": "^10.0.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-order": "^9.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.0"

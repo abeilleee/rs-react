@@ -1,0 +1,67 @@
+:root {
+  --header-height: 70px;
+}
+
+.header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: var(--header-height);
+  padding: 8px 10px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+  align-items: end;
+}
+
+.tab {
+  cursor: pointer;
+
+  position: relative;
+
+  padding: 4px 0;
+
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  background: none;
+
+  transition: color var(--duration-base) ease;
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform-origin: left;
+    transform: scaleX(0);
+
+    height: 1px;
+
+    background: currentcolor;
+
+    transition: transform var(--duration-base) ease;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.badge {
+  margin-left: 3px;
+}
